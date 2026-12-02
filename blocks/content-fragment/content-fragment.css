@@ -469,3 +469,44 @@
 .content-fragment-wrapper .content-fragment .banner-content .banner-detail.text-right .cftitle::after {
   margin-right: 0;
 }
+
+/*
+ * New Relic typography: the global heading rules (display font, letter-spacing tuned for
+ * 56px headings) make the smaller fragment title and subtitle run together, so set the
+ * text font and spacing explicitly for every layout and breakpoint.
+ */
+main .content-fragment-container .content-fragment-wrapper .content-fragment .banner-content .banner-detail .cftitle {
+  font-family: var(--nr-font-body);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 30px;
+  letter-spacing: -0.75px;
+}
+
+main .content-fragment-container .content-fragment-wrapper .content-fragment .banner-content .banner-detail .cfsubtitle {
+  margin-top: 4px;
+  font-family: var(--nr-font-body);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: -0.25px;
+}
+
+/* stylelint-disable-next-line no-descending-specificity -- typography only; colours stay per layout */
+main .content-fragment-container .content-fragment-wrapper .content-fragment .banner-content .banner-detail a {
+  font-family: var(--nr-font-body);
+  letter-spacing: normal;
+}
+
+@media (width >= 1024px) {
+  main .content-fragment-container .content-fragment-wrapper .content-fragment .banner-content .banner-detail .cftitle {
+    font-size: 32px;
+    line-height: 36px;
+    letter-spacing: -1px;
+  }
+
+  main .content-fragment-container .content-fragment-wrapper .content-fragment .banner-content .banner-detail .cfsubtitle {
+    font-size: 20px;
+    line-height: 26px;
+  }
+}
