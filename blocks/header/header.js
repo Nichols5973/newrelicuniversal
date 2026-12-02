@@ -7,12 +7,39 @@ const SPLIT_LIST_THRESHOLD = 8;
 let panelCount = 0;
 
 /**
- * Fetches the nav fragment. Metadata-independent dual fetch:
- * /content first (local preview / aem up), then the site root (DA/EDS production).
+ * On AEM author (Universal Editor), pages live at /content/<site>/.../<page>.html and the
+ * fragment is a page in the same folder
+ * (e.g. /content/newrelic/language-masters/en/nav.plain.html).
+ * Returns that URL and the ones in parent folders, nearest first. Empty elsewhere.
+ * @param {string} name fragment name
+ * @returns {string[]}
+ */
+function authorFragmentUrls(name) {
+  const { pathname } = window.location;
+  if (!pathname.startsWith('/content/') || !pathname.endsWith('.html')) return [];
+  const folders = pathname.split('/').slice(1, -1);
+  const urls = [];
+  for (let i = folders.length; i > 1; i -= 1) {
+    urls.push(`/${folders.slice(0, i).join('/')}/${name}.plain.html`);
+  }
+  return urls;
+}
+
+/**
+ * Fetches the nav fragment. On AEM author, the page in the current folder
+ * (or a parent folder) first; then the metadata-independent dual fetch:
+ * /content (local preview / aem up), then the site root (DA/EDS production).
  * @returns {Promise<{doc: Document, base: string}|null>}
  */
 async function fetchNav() {
-  let resp = await fetch('/content/nav.plain.html');
+  let resp = null;
+  // eslint-disable-next-line no-restricted-syntax
+  for (const url of authorFragmentUrls('nav')) {
+    // eslint-disable-next-line no-await-in-loop
+    resp = await fetch(url);
+    if (resp.ok) break;
+  }
+  if (!resp?.ok) resp = await fetch('/content/nav.plain.html');
   if (!resp.ok) resp = await fetch('/nav.plain.html');
   if (!resp.ok) return null;
   const html = await resp.text();
@@ -395,7 +422,16 @@ export default async function decorate(block) {
   // left pill: brand + megamenu triggers (+ search form when expanded)
   const primary = el('nav', 'nav-primary', { 'aria-label': 'Main' });
   const menuList = el('ul', 'nav-menu');
-  const brandLink = brandSection.querySelector('a');
+  // The logo may be authored as a linked image or (as AEM stores it) as an image on its
+  // own; an image without a link links to the home page.
+  let brandLink = brandSection.querySelector('a');
+  const brandImg = brandSection.querySelector('img');
+  if (!brandLink && brandImg) {
+    brandLink = el('a', '', { href: '/', 'aria-label': brandImg.alt || 'Home' });
+  }
+  if (brandLink && brandImg && !brandLink.contains(brandImg)) {
+    brandLink.append(brandImg.closest('picture') || brandImg);
+  }
   if (brandLink) {
     const brandItem = el('li', 'nav-brand');
     brandLink.className = 'nav-brand-link';

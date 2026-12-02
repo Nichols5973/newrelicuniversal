@@ -13,12 +13,39 @@ const CHEVRON_SVG = '<svg width="32" height="32" viewBox="0 0 32 32" fill="none"
 let idCount = 0;
 
 /**
- * Fetches the footer fragment. Metadata-independent dual fetch:
- * /content first (local preview / aem up), then the site root (DA/EDS production).
+ * On AEM author (Universal Editor), pages live at /content/<site>/.../<page>.html and the
+ * fragment is a page in the same folder
+ * (e.g. /content/newrelic/language-masters/en/footer.plain.html).
+ * Returns that URL and the ones in parent folders, nearest first. Empty elsewhere.
+ * @param {string} name fragment name
+ * @returns {string[]}
+ */
+function authorFragmentUrls(name) {
+  const { pathname } = window.location;
+  if (!pathname.startsWith('/content/') || !pathname.endsWith('.html')) return [];
+  const folders = pathname.split('/').slice(1, -1);
+  const urls = [];
+  for (let i = folders.length; i > 1; i -= 1) {
+    urls.push(`/${folders.slice(0, i).join('/')}/${name}.plain.html`);
+  }
+  return urls;
+}
+
+/**
+ * Fetches the footer fragment. On AEM author, the page in the current folder
+ * (or a parent folder) first; then the metadata-independent dual fetch:
+ * /content (local preview / aem up), then the site root (DA/EDS production).
  * @returns {Promise<{doc: Document, base: string}|null>}
  */
 async function fetchFooter() {
-  let resp = await fetch('/content/footer.plain.html');
+  let resp = null;
+  // eslint-disable-next-line no-restricted-syntax
+  for (const url of authorFragmentUrls('footer')) {
+    // eslint-disable-next-line no-await-in-loop
+    resp = await fetch(url);
+    if (resp.ok) break;
+  }
+  if (!resp?.ok) resp = await fetch('/content/footer.plain.html');
   if (!resp.ok) resp = await fetch('/footer.plain.html');
   if (!resp.ok) return null;
   const html = await resp.text();
@@ -160,9 +187,15 @@ function buildBrand(section) {
       return;
     }
     const link = child.querySelector('a');
-    if (link && link.querySelector('img') && !cleanText(link)) {
+    const img = child.querySelector('img');
+    if (link && img && !cleanText(link)) {
       link.className = 'footer-logo';
       brand.append(link);
+    } else if (!link && img && !cleanText(child)) {
+      // An image on its own (how AEM authors the logo) links to the home page.
+      const logo = el('a', 'footer-logo', { href: '/', 'aria-label': img.alt || 'Home' });
+      logo.append(img.closest('picture') || img);
+      brand.append(logo);
     } else if (link) {
       decorateCta(link);
       actions.append(link);
@@ -249,8 +282,14 @@ function buildLegal(section) {
     });
     row.append(legalList);
   }
-  const label = section.querySelector(':scope > p');
-  if (label && lists[1]) row.append(buildLocale(label, lists[1]));
+  // The locale label is the icon and the current language name; they may be authored
+  // in one paragraph or (as AEM stores them) as an image paragraph plus a text paragraph.
+  const paragraphs = [...section.querySelectorAll(':scope > p')];
+  if (paragraphs.length && lists[1]) {
+    const label = el('p');
+    paragraphs.forEach((p) => label.append(...p.childNodes));
+    row.append(buildLocale(label, lists[1]));
+  }
   return row;
 }
 
