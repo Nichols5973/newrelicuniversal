@@ -2,14 +2,14 @@
   "type": "xwalk",
   "sites": {
     "newrelicuniversal": {
+      "libraryUrl": "https://main--sta-xwalk-boilerplate--aemysites.aem.page/tools/sidekick/library.json",
       "previewOrg": "Nichols5973",
       "previewSite": "newrelicuniversal",
       "contentHostUrl": "author-p87302-e1492027.adobeaemcloud.com",
       "aemSitePath": "/content/newrelic",
       "aemAssetsFolderPath": "/content/dam/newrelic",
       "aemSiteName": "newrelic",
-      "aemSiteTitle": "newrelic",
-      "libraryUrl": "https://main--sta-xwalk-boilerplate--aemysites.aem.page/tools/sidekick/library.json"
+      "aemSiteTitle": "newrelic"
     }
   }
 }
