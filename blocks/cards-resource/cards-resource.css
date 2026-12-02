@@ -1,0 +1,228 @@
+/* Cards Resource: horizontally scrolling resource tiles (source: newrelic.com "Observability Resources") */
+
+/* the carousel bleeds to the right viewport edge, like the source */
+main .section .cards-resource-wrapper {
+  max-width: none;
+  padding-right: 0;
+  padding-left: max(var(--nr-gutter), calc((100% - var(--nr-content-max-width)) / 2 + var(--nr-gutter)));
+}
+
+.cards-resource {
+  padding-top: 21px;
+  color: var(--nr-midnight);
+  font-family: var(--nr-font-body);
+  font-weight: 500;
+  letter-spacing: -0.5px;
+  font-feature-settings: 'calt' 0;
+  font-variation-settings: 'opsz' 14;
+}
+
+.cards-resource .cards-resource-list {
+  display: flex;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.cards-resource .cards-resource-list::-webkit-scrollbar {
+  display: none;
+}
+
+/* end spacer so the last card can snap clear of the edge */
+.cards-resource .cards-resource-list::after {
+  content: '';
+  flex: 0 0 16px;
+}
+
+.cards-resource .cards-resource-card {
+  position: relative;
+  display: flex;
+  flex: 0 0 254px;
+  flex-direction: column;
+  box-sizing: border-box;
+  height: 424px;
+  border-bottom: 2px solid var(--nr-midnight);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.cards-resource .cards-resource-card .empty {
+  display: none;
+}
+
+.cards-resource .cards-resource-card p {
+  margin: 0;
+}
+
+/* image + type badge */
+.cards-resource .cards-resource-card-image {
+  position: relative;
+  flex: 0 0 auto;
+  transition: filter 0.3s;
+}
+
+.cards-resource .cards-resource-card-image picture,
+.cards-resource .cards-resource-card-image img {
+  display: block;
+  width: 100%;
+}
+
+.cards-resource .cards-resource-card-image img {
+  height: auto;
+  aspect-ratio: 600 / 338;
+  object-fit: cover;
+}
+
+.cards-resource .cards-resource-card.has-link:hover .cards-resource-card-image {
+  filter: grayscale(1);
+}
+
+.cards-resource .cards-resource-card-type {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  padding: 15px 12px;
+  border-radius: 4px 0 0;
+  background-color: var(--nr-midnight);
+  color: var(--nr-sand);
+  font-family: var(--nr-font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 18px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* title */
+.cards-resource .cards-resource-card-body {
+  flex: 1 1 auto;
+  padding-top: 48px;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: -1px;
+}
+
+.cards-resource .cards-resource-card-body a:any-link {
+  display: inline;
+  color: #080f11;
+  font-weight: inherit;
+  text-decoration: none;
+}
+
+/* category pill */
+.cards-resource .cards-resource-card-tag {
+  align-self: flex-start;
+  box-sizing: border-box;
+  margin-bottom: 32px;
+  padding: 15px 12px;
+  border: 1px solid var(--nr-ink-16);
+  border-radius: 4px;
+  font-family: var(--nr-font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 18px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* stretch the title link over the whole card */
+.cards-resource .cards-resource-card.has-link .cards-resource-card-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+/* arrows */
+.cards-resource .cards-resource-nav {
+  display: flex;
+  gap: 4px;
+  padding-top: 32px;
+}
+
+.cards-resource .cards-resource-prev,
+.cards-resource .cards-resource-next {
+  box-sizing: border-box;
+  width: 64px;
+  height: 64px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--nr-midnight);
+  border-radius: 50%;
+  background: var(--nr-midnight) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23e5e4d8' d='M23 12 14.5 18v-5H3v-2h11.5V6z'/%3E%3C/svg%3E") center / 21px no-repeat;
+  cursor: pointer;
+}
+
+.cards-resource .cards-resource-prev {
+  transform: scaleX(-1);
+}
+
+/* "View all": trailing default-content link, placed on the arrow row */
+main .section.cards-resource-container > .cards-resource-wrapper + .default-content-wrapper:last-child {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -64px;
+  pointer-events: none;
+}
+
+main .section.cards-resource-container > .cards-resource-wrapper + .default-content-wrapper:last-child p {
+  display: flex;
+  margin: 0;
+}
+
+main .section.cards-resource-container > .cards-resource-wrapper + .default-content-wrapper:last-child a.button:any-link {
+  width: auto;
+  padding: 0 47px;
+  line-height: 28px;
+  letter-spacing: normal;
+  font-feature-settings: 'calt' 0;
+  font-variation-settings: 'opsz' 14;
+  pointer-events: auto;
+}
+
+@media (width >= 768px) {
+  .cards-resource .cards-resource-card {
+    margin-right: 24px;
+  }
+
+  .cards-resource .cards-resource-card-type,
+  .cards-resource .cards-resource-card-tag {
+    font-size: 13px;
+  }
+
+  .cards-resource .cards-resource-prev,
+  .cards-resource .cards-resource-next {
+    width: 66px;
+    height: 66px;
+  }
+
+  main .section.cards-resource-container > .cards-resource-wrapper + .default-content-wrapper:last-child {
+    margin-top: -66px;
+  }
+}
+
+@media (width >= 900px) {
+  .cards-resource {
+    padding-top: 32px;
+  }
+
+  .cards-resource .cards-resource-card {
+    flex-basis: 480px;
+    height: 592px;
+  }
+
+  .cards-resource .cards-resource-card-body {
+    padding-right: 60px;
+    font-size: 21px;
+  }
+
+  .cards-resource .cards-resource-nav {
+    padding-top: 64px;
+  }
+}

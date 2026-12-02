@@ -1,0 +1,226 @@
+{
+  "templates": [
+    {
+      "name": "home",
+      "urls": [
+        "https://newrelic.com/"
+      ],
+      "representativeUrl": "https://newrelic.com/",
+      "description": "New Relic homepage: hero with highlights carousel, customer logos, product tabs, platform comparison, AI value features, resources and signup CTA",
+      "blocks": [
+        {
+          "name": "carousel-highlights",
+          "instances": [
+            ".paragraph--type--p09-carousel"
+          ]
+        },
+        {
+          "name": "cards-logos",
+          "instances": [
+            ".js-p06-logo-carousel"
+          ]
+        },
+        {
+          "name": "tabs-product",
+          "instances": [
+            ".r22-tabbed-content"
+          ]
+        },
+        {
+          "name": "tabs-image-toggle",
+          "instances": [
+            ".p28-image-comparison"
+          ]
+        },
+        {
+          "name": "cards-icon",
+          "instances": [
+            "#main-content > article > .bg-nr-midnight .row.row--columns-3"
+          ]
+        },
+        {
+          "name": "cards-resource",
+          "instances": [
+            "#main-content > article > .r01-layout .view-content"
+          ]
+        },
+        {
+          "name": "hero-display",
+          "instances": [
+            "#main-content > article > .r01-layout.section--bg-image"
+          ]
+        },
+        {
+          "name": "cards-ticker",
+          "instances": [
+            ".p29-text-carousel"
+          ]
+        }
+      ],
+      "urlPattern": "/",
+      "sections": [
+        {
+          "id": "s1",
+          "name": "Hero with highlights carousel",
+          "selector": [
+            "#main-content > article > .view--home_page_banner",
+            "#main-content > article > div:nth-child(1)"
+          ],
+          "style": "split",
+          "blocks": [
+            "carousel-highlights"
+          ],
+          "defaultContent": [
+            ".view--home_page_banner .p02-text__headline",
+            ".view--home_page_banner .p02-text__description",
+            ".view--home_page_banner .p02-text__cta-wrapper"
+          ]
+        },
+        {
+          "id": "s2",
+          "name": "Customer logos",
+          "selector": [
+            "#main-content > article > div.r01-layout:has(.p06-v2-logo-pool)",
+            "#main-content > article > div:nth-child(2)"
+          ],
+          "style": "dark, split",
+          "blocks": [
+            "cards-logos"
+          ],
+          "defaultContent": [
+            ".p06-v2-logo-pool__caption .caption-title",
+            ".p06-v2-logo-pool__caption .p06-caption-cta"
+          ]
+        },
+        {
+          "id": "s3",
+          "name": "Observability toolkit intro",
+          "selector": [
+            "#main-content > article > div.r01-layout.bg-nr-black.view--section_header",
+            "#main-content > article > div:nth-child(4)"
+          ],
+          "style": "dark",
+          "blocks": [],
+          "defaultContent": [
+            ".p02-text__eyebrow",
+            ".p02-text__description",
+            ".p02-text__cta-wrapper"
+          ]
+        },
+        {
+          "id": "s4",
+          "name": "Product tabs",
+          "selector": [
+            "#main-content > article > .r22-tabbed-content",
+            "#main-content > article > div:nth-child(5)"
+          ],
+          "style": "dark",
+          "blocks": [
+            "tabs-product"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "s5",
+          "name": "IDC MarketScape banner",
+          "selector": [
+            "#main-content > article > div.r01-layout.bg-nr-sky",
+            "#main-content > article > div:nth-child(8)"
+          ],
+          "style": "sky-blue",
+          "blocks": [],
+          "defaultContent": [
+            ".p02-text__description",
+            ".p02-text__cta-wrapper"
+          ]
+        },
+        {
+          "id": "s6",
+          "name": "New Relic vs other platforms intro",
+          "selector": [
+            "#main-content > article > div.section-wrapper",
+            "#main-content > article > div:nth-child(10)"
+          ],
+          "style": "dark",
+          "blocks": [],
+          "defaultContent": [
+            ".p02-text__eyebrow",
+            ".p02-text__description",
+            ".p02-text__cta-wrapper",
+            ".p30-fig-header"
+          ]
+        },
+        {
+          "id": "s7",
+          "name": "Image comparison toggle",
+          "selector": [
+            "#main-content > article > div.section--bg-graph-paper-dark-full",
+            "#main-content > article > div:nth-child(11)"
+          ],
+          "style": null,
+          "blocks": [
+            "tabs-image-toggle"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "s8",
+          "name": "AI value features",
+          "selector": [
+            "#main-content > article > div.r01-layout.bg-nr-midnight:has(.p10-icon)",
+            "#main-content > article > div:nth-child(12)"
+          ],
+          "style": "dark",
+          "blocks": [
+            "cards-icon"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "s9",
+          "name": "Observability resources",
+          "selector": [
+            "#main-content > article > div.r01-layout:has(.view-content)",
+            "#main-content > article > div:nth-child(13)"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-resource"
+          ],
+          "defaultContent": [
+            ".p02-text__eyebrow"
+          ]
+        },
+        {
+          "id": "s10",
+          "name": "Free signup CTA",
+          "selector": [
+            "#main-content > article > div.r01-layout.section--bg-image",
+            "#main-content > article > div:nth-child(14)"
+          ],
+          "style": null,
+          "blocks": [
+            "hero-display"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "s11",
+          "name": "Capabilities ticker",
+          "selector": [
+            "#main-content > article > div.r01-layout:has(.p29-text-carousel)",
+            "#main-content > article > div:nth-child(15)"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-ticker"
+          ],
+          "defaultContent": []
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "projectType": "xwalk"
+  }
+}

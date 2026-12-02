@@ -1,0 +1,22 @@
+{
+  "variantName": "carousel-highlights",
+  "baseBlock": "carousel",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "summary": "Vertical stack of banner slides (thumbnail + title + text) over a photo panel, with arrows",
+    "purpose": "Rotating set of highlight slides (thumbnail, title, short description) with previous/next arrows, typically beside a hero headline in a split section"
+  },
+  "contentPattern": {
+    "rows": "one row per slide",
+    "cells": [
+      "Thumbnail image",
+      "Title, one-line description, optional CTA"
+    ],
+    "structure": "cell 1: Thumbnail image; cell 2: Title, one-line description, optional CTA"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "sourceUrl": "https://newrelic.com/",
+  "usage": "Rotating set of highlight slides (thumbnail, title, short description) with previous/next arrows, typically beside a hero headline in a split section.",
+  "reuseGuidance": "Use for a short series of promotional highlights shown one at a time. For multi-card sliders use carousel; for static lists use cards."
+}

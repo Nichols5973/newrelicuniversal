@@ -1,0 +1,70 @@
+{
+  "definitions": [
+    {
+      "title": "Tabs Image Toggle",
+      "id": "tabs-image-toggle",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "Tabs Image Toggle",
+              "filter": "tabs-image-toggle"
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Tabs Image Toggle Item",
+      "id": "tabs-image-toggle-item",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block/item",
+            "template": {
+              "name": "Tabs Image Toggle Item",
+              "model": "tabs-image-toggle-item"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "tabs-image-toggle-item",
+      "fields": [
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "title",
+          "label": "Option Label",
+          "value": ""
+        },
+        {
+          "component": "reference",
+          "valueType": "string",
+          "name": "image",
+          "label": "Image",
+          "multi": false
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "imageAlt",
+          "label": "Image Alt Text",
+          "value": ""
+        }
+      ]
+    }
+  ],
+  "filters": [
+    {
+      "id": "tabs-image-toggle",
+      "components": [
+        "tabs-image-toggle-item"
+      ]
+    }
+  ]
+}

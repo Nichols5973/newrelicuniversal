@@ -1,0 +1,83 @@
+/*
+ * New Relic brand tokens, extracted from https://newrelic.com/ (computed styles).
+ * styles.css maps its generic variables onto these.
+ */
+:root {
+  /* palette */
+  --nr-green: #1ce783;
+  --nr-green-light: #aaf2ce;
+  --nr-sea: #3d9dff;
+  --nr-ember: #ff7f4d;
+  --nr-sky: #a3e5e5;
+  --nr-midnight: #080f11;
+  --nr-black: #000;
+  --nr-charcoal: #151b20;
+  --nr-sand: #e5e4d8;
+  --nr-cream: #f1f0e4;
+  --nr-ink-08: rgb(8 15 17 / 8%);
+  --nr-ink-16: rgb(8 15 17 / 16%);
+  --nr-ink-55: rgb(8 15 17 / 55%);
+
+  /* hooks read by styles.css */
+  --brand-background-color: var(--nr-cream);
+  --brand-text-color: var(--nr-midnight);
+  --brand-light-text-color: var(--nr-cream);
+  --brand-dark-color: var(--nr-midnight);
+  --brand-light-color: var(--nr-sand);
+  --brand-link-color: var(--nr-midnight);
+  --brand-link-hover-color: var(--nr-midnight);
+  --brand-theme-color: var(--nr-green);
+
+  /* fonts */
+  --nr-font-heading: 'Mona Sans', -apple-system, blinkmacsystemfont, 'Segoe UI', roboto, arial, sans-serif;
+  --nr-font-body: inter, -apple-system, blinkmacsystemfont, 'Segoe UI', roboto, arial, sans-serif;
+  --nr-font-mono: 'Geist Mono', ui-monospace, menlo, monospace;
+
+  /* type scale (mobile first; desktop values below) */
+  --nr-display-size: 60px;
+  --nr-display-line-height: 48px;
+  --nr-display-tracking: -1.75px;
+  --nr-h2-size: 44px;
+  --nr-h2-line-height: 48px;
+  --nr-h2-tracking: -2.5px;
+  --nr-statement-size: 26px;
+  --nr-statement-line-height: 28px;
+  --nr-statement-tracking: -1.5px;
+  --nr-lead-size: 26px;
+  --nr-lead-line-height: 28px;
+  --nr-lead-tracking: -1.5px;
+  --nr-h3-size: 26px;
+  --nr-h3-line-height: 28px;
+  --nr-body-size: 18px;
+  --nr-body-line-height: 24px;
+  --nr-eyebrow-size: 16px;
+
+  /* layout */
+  --nr-gutter: 20px;
+  --nr-section-padding: 48px;
+  --nr-content-max-width: 1440px;
+  --nr-button-height: 64px;
+  --nr-button-radius: 36px;
+  --nav-height: 78px;
+}
+
+@media (width >= 900px) {
+  :root {
+    --nr-display-size: 132px;
+    --nr-display-line-height: 108px;
+    --nr-display-tracking: -4px;
+    --nr-h2-size: 56px;
+    --nr-h2-line-height: 58px;
+    --nr-h2-tracking: -3.5px;
+    --nr-statement-size: 44px;
+    --nr-statement-line-height: 44px;
+    --nr-statement-tracking: -3.25px;
+    --nr-lead-size: 32px;
+    --nr-lead-line-height: 34px;
+    --nr-lead-tracking: -1.75px;
+    --nr-h3-size: 32px;
+    --nr-h3-line-height: 34px;
+    --nr-gutter: 32px;
+    --nr-section-padding: 96px;
+  }
+}

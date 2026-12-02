@@ -1,0 +1,233 @@
+/*
+ * Carousel Highlights (source: newrelic.com .paragraph--type--p09-carousel)
+ * A dark photo-style panel holding a horizontal coverflow of highlight cards:
+ * the current card is centred, its neighbours peek in, arrows sit bottom-left.
+ * The source panel photo (night mountains) is not authored, so it is
+ * approximated with gradients plus the source's dark overlay.
+ */
+.carousel-highlights {
+  --carousel-highlights-track-padding: 23px;
+  --carousel-highlights-card-width: 100%;
+  --carousel-highlights-card-height: 480px;
+  --carousel-highlights-image-height: 198px;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-height: 600px;
+  margin-inline: calc(-1 * var(--nr-gutter));
+  padding: 24px 0 21px;
+  overflow: hidden;
+  background-color: #141a4e;
+  background-image:
+    linear-gradient(rgb(0 0 0 / 10%) 0%, rgb(0 0 0 / 30%) 100%),
+    radial-gradient(120% 22% at 78% 64%, rgb(238 120 140 / 55%) 0%, rgb(238 120 140 / 0%) 70%),
+    linear-gradient(180deg, #121848 0%, #1a2c68 38%, #2a4c8e 58%, #6a4fa8 66%, #7a3f9e 80%, #3c2678 100%);
+  color: var(--nr-cream);
+  font-family: var(--nr-font-body);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 23.994px;
+  letter-spacing: -0.5px;
+}
+
+/* track: horizontal scroll-snap strip, padded so the first/last card can centre */
+.carousel-highlights .carousel-highlights-slides {
+  position: relative;
+  display: flex;
+  gap: 16px;
+  margin: 0;
+  padding: 0 var(--carousel-highlights-track-padding);
+  list-style: none;
+  overflow: auto hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  box-shadow: rgb(29 37 44 / 16%) 0 24px 24px -16px;
+}
+
+.carousel-highlights .carousel-highlights-slides::-webkit-scrollbar {
+  display: none;
+}
+
+/* card */
+.carousel-highlights .carousel-highlights-slide {
+  position: relative;
+  display: flex;
+  flex: 0 0 var(--carousel-highlights-card-width);
+  flex-direction: column;
+  box-sizing: border-box;
+  height: var(--carousel-highlights-card-height);
+  padding: 16px;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 8%);
+  border-radius: 16px;
+  background-color: var(--nr-midnight);
+  box-shadow: rgb(29 37 44 / 24%) 0 8px 24px -12px;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+.carousel-highlights .carousel-highlights-slide-image {
+  flex: none;
+  height: var(--carousel-highlights-image-height);
+  overflow: hidden;
+  border-radius: 4px;
+  background-color: rgb(0 0 0 / 30%);
+}
+
+.carousel-highlights .carousel-highlights-slide-image.empty {
+  display: none;
+}
+
+.carousel-highlights .carousel-highlights-slide-image p,
+.carousel-highlights .carousel-highlights-slide-image picture {
+  display: block;
+  height: 100%;
+  margin: 0;
+}
+
+.carousel-highlights .carousel-highlights-slide-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.carousel-highlights .carousel-highlights-slide-content {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  justify-content: flex-end;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 166px;
+  margin-bottom: 24px;
+  padding: 16px;
+  color: rgb(249 250 250 / 85%);
+}
+
+.carousel-highlights .carousel-highlights-slide-content h3,
+.carousel-highlights .carousel-highlights-slide-content p {
+  margin: 0;
+  color: inherit;
+  font-family: var(--nr-font-body);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 22.5px;
+  letter-spacing: -0.5px;
+}
+
+.carousel-highlights .carousel-highlights-slide-content h3 {
+  font-size: 20px;
+  line-height: 25px;
+}
+
+.carousel-highlights .carousel-highlights-slide-content a:any-link {
+  color: inherit;
+}
+
+/* arrows */
+.carousel-highlights .carousel-highlights-nav {
+  display: flex;
+  gap: 4px;
+  margin-top: 9px;
+  padding-left: 16px;
+}
+
+.carousel-highlights .carousel-highlights-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.carousel-highlights .carousel-highlights-prev,
+.carousel-highlights .carousel-highlights-next {
+  position: relative;
+  box-sizing: border-box;
+  width: 66px;
+  height: 66px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 50%;
+  background-color: var(--nr-midnight);
+  box-shadow: rgb(29 37 44 / 24%) 0 8px 24px -12px;
+  color: rgb(255 255 255 / 50%);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.carousel-highlights .carousel-highlights-prev::after,
+.carousel-highlights .carousel-highlights-next::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 18px;
+  height: 11px;
+  margin: auto;
+  background-color: currentcolor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 11'%3E%3Cpath d='M0 5.5h16.5M12 1l4.5 4.5L12 10' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.carousel-highlights .carousel-highlights-prev::after {
+  transform: scaleX(-1);
+}
+
+.carousel-highlights .carousel-highlights-prev:hover,
+.carousel-highlights .carousel-highlights-next:hover {
+  border-color: var(--nr-green);
+  background-color: var(--nr-black);
+  color: var(--nr-green);
+}
+
+.carousel-highlights .carousel-highlights-prev:focus-visible,
+.carousel-highlights .carousel-highlights-next:focus-visible {
+  outline: 1px solid var(--nr-green);
+  outline-offset: 2px;
+}
+
+@media (width >= 900px) {
+  .carousel-highlights {
+    --carousel-highlights-track-padding: calc(50% - 240px);
+    --carousel-highlights-card-width: 480px;
+    --carousel-highlights-card-height: 512px;
+    --carousel-highlights-image-height: 288px;
+
+    justify-content: flex-end;
+    min-height: 900px;
+    margin-inline: 0;
+    padding: 64px 0 24px;
+    border-radius: 16px 0 0;
+  }
+
+  .carousel-highlights .carousel-highlights-slide-content {
+    flex: 1 1 auto;
+    min-height: 0;
+    margin-bottom: 0;
+    padding: 16px 104px 16px 8px;
+  }
+
+  .carousel-highlights .carousel-highlights-slide-content h3,
+  .carousel-highlights .carousel-highlights-slide-content p {
+    line-height: 23.994px;
+  }
+
+  .carousel-highlights .carousel-highlights-slide-content h3 {
+    font-size: 18px;
+    line-height: 23.994px;
+  }
+
+  .carousel-highlights .carousel-highlights-nav {
+    margin-top: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-highlights .carousel-highlights-prev,
+  .carousel-highlights .carousel-highlights-next {
+    transition: none;
+  }
+}

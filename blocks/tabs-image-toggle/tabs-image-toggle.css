@@ -1,0 +1,194 @@
+/* section: full-bleed midnight graph-paper band, no section padding (source .r01-layout:has(.p28-image-comparison)) */
+main > .section.tabs-image-toggle-container {
+  padding: 0;
+  background-color: var(--nr-midnight);
+  background-image: url('https://newrelic.com/themes/custom/erno/assets/images/layout/section/bg-graph-paper-dark-full-optimized.webp');
+  background-position: 0 0;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+main > .section > .tabs-image-toggle-wrapper {
+  max-width: 100%;
+  padding: 0;
+}
+
+.tabs-image-toggle {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: var(--nr-midnight);
+}
+
+/* one 16:9 frame; every option image is stacked in it and cross-faded */
+.tabs-image-toggle .tabs-image-toggle-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.tabs-image-toggle .tabs-image-toggle-panel {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s ease-in-out, visibility 0.5s ease-in-out;
+}
+
+.tabs-image-toggle .tabs-image-toggle-panel.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.tabs-image-toggle .tabs-image-toggle-panel p {
+  height: 100%;
+  margin: 0;
+}
+
+.tabs-image-toggle .tabs-image-toggle-panel picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.tabs-image-toggle .tabs-image-toggle-panel img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* pill toggle */
+.tabs-image-toggle .tabs-image-toggle-options {
+  z-index: 1;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 4px;
+  box-sizing: border-box;
+  max-width: calc(100vw - 2rem);
+  margin: 0 16px 12px;
+  padding: 6px;
+  overflow: auto hidden;
+  border: 1px solid rgb(229 228 216 / 12%);
+  border-radius: 999px;
+  background-color: var(--nr-midnight);
+  scrollbar-width: none;
+}
+
+.tabs-image-toggle .tabs-image-toggle-options::-webkit-scrollbar {
+  display: none;
+}
+
+.tabs-image-toggle .tabs-image-toggle-option {
+  display: block;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  min-height: 48px;
+  margin: 0;
+  padding: 14px 20px;
+  overflow: visible;
+  border: 0;
+  border-radius: 64px;
+  background-color: transparent;
+  color: var(--nr-sand);
+  font-family: var(--nr-font-body);
+  font-size: 20px;
+  font-weight: 500;
+  font-feature-settings: 'calt' 0;
+  font-variation-settings: 'opsz' 14;
+  line-height: 1.25;
+  letter-spacing: -0.5px;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tabs-image-toggle .tabs-image-toggle-option[aria-selected='true'] {
+  background-color: var(--nr-charcoal);
+}
+
+.tabs-image-toggle .tabs-image-toggle-option:focus-visible {
+  outline: 2px solid var(--nr-green);
+  outline-offset: 2px;
+}
+
+.tabs-image-toggle .tabs-image-toggle-option p {
+  margin: 0;
+}
+
+@media (width >= 768px) {
+  .tabs-image-toggle .tabs-image-toggle-option {
+    min-height: 56px;
+    padding: 16px 24px;
+  }
+}
+
+/* source switches to the overlaid toggle at 73.75em (1180px) */
+@media (width >= 1180px) {
+  .tabs-image-toggle {
+    gap: 72px;
+  }
+
+  .tabs-image-toggle .tabs-image-toggle-stage {
+    height: 770px;
+    aspect-ratio: auto;
+  }
+
+  .tabs-image-toggle .tabs-image-toggle-panel img {
+    object-fit: cover;
+  }
+
+  .tabs-image-toggle .tabs-image-toggle-options {
+    position: absolute;
+    bottom: 48px;
+    left: 50%;
+    max-width: none;
+    margin: 0;
+    overflow: visible;
+    transform: translateX(-50%);
+  }
+
+  .tabs-image-toggle .tabs-image-toggle-option {
+    height: 72px;
+    min-height: 0;
+    padding: 24px 38px;
+    border-radius: 999px;
+  }
+}
+
+@media (width >= 1280px) {
+  .tabs-image-toggle .tabs-image-toggle-option {
+    font-size: 16px;
+    line-height: 1.375;
+  }
+}
+
+@media (width >= 1440px) {
+  .tabs-image-toggle .tabs-image-toggle-option {
+    font-size: 18px;
+    line-height: 1.333;
+  }
+}
+
+/* source desktopxl (102em): frame returns to 16:9 */
+@media (width >= 1632px) {
+  .tabs-image-toggle .tabs-image-toggle-stage {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tabs-image-toggle .tabs-image-toggle-panel,
+  .tabs-image-toggle .tabs-image-toggle-option {
+    transition: none;
+  }
+}

@@ -1,3 +1,5 @@
+@import url('brand.css');
+
 /*
  * Copyright 2020 Adobe. All rights reserved.
  * This file is licensed to you under the Apache License, Version 2.0 (the "License");
@@ -1111,3 +1113,439 @@ table {
   --link-hover-color: #9A3412;  /* darker hover */
 }
  */
+
+/* ==========================================================================
+   New Relic design layer (source: https://newrelic.com/)
+   Overrides the starter defaults above; tokens live in brand.css.
+   ========================================================================== */
+:root {
+  --body-font-family: var(--nr-font-body);
+  --heading-font-family: var(--nr-font-heading);
+  --light-font-family: var(--nr-font-body);
+  --extra-font-family: var(--nr-font-heading);
+  --black-font-family: var(--nr-font-heading);
+  --link-hover-color: var(--nr-midnight);
+  --main-accent-color: var(--nr-green);
+}
+
+body {
+  background-color: var(--nr-cream);
+  color: var(--nr-midnight);
+  font-family: var(--nr-font-body);
+  font-size: var(--nr-body-size);
+  line-height: var(--nr-body-line-height);
+  font-variation-settings: 'opsz' 14;
+  font-feature-settings: 'calt' 0;
+}
+
+/* typography */
+main h1,
+main h2,
+main h3,
+main h4,
+main h5,
+main h6 {
+  margin: 0 0 24px;
+  color: inherit;
+  font-family: var(--nr-font-body);
+  font-weight: 600;
+}
+
+main h1 {
+  font-family: var(--nr-font-heading);
+  font-size: var(--nr-display-size);
+  font-weight: 864;
+  line-height: var(--nr-display-line-height);
+  letter-spacing: var(--nr-display-tracking);
+  text-transform: uppercase;
+  font-variation-settings: 'opsz' 30, 'wdth' 75, 'wght' 864;
+}
+
+main h2 {
+  font-size: var(--nr-h2-size);
+  line-height: var(--nr-h2-line-height);
+  letter-spacing: var(--nr-h2-tracking);
+}
+
+main h3 {
+  font-size: var(--nr-h3-size);
+  line-height: var(--nr-h3-line-height);
+  letter-spacing: -1.75px;
+}
+
+main p,
+main ul,
+main ol {
+  margin: 0 0 16px;
+}
+
+/* links: no starter chevrons, no truncation */
+a::after,
+a.button::after {
+  content: none;
+}
+
+a:any-link {
+  overflow: visible;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  white-space: normal;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+a:hover,
+a:focus {
+  color: inherit;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--nr-sea);
+  outline-offset: 2px;
+}
+
+/* no starter image shine */
+main picture::before {
+  content: none;
+}
+
+/* buttons: EDS button reset, then the New Relic pill */
+main .button-container {
+  display: inline;
+}
+
+main a.button:any-link {
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: none;
+  color: var(--link-color);
+  font-size: inherit;
+  font-weight: inherit;
+  text-decoration: underline;
+  white-space: normal;
+}
+
+main p.button-container {
+  display: inline-flex;
+  margin: 32px 4px 0 0;
+  vertical-align: top;
+}
+
+main p.button-container + p.button-container {
+  margin-top: 32px;
+}
+
+main a.button:any-link,
+main button.button {
+  display: inline-flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  height: var(--nr-button-height);
+  padding: 0 31px;
+  border: 1px solid var(--nr-midnight);
+  border-radius: var(--nr-button-radius);
+  background-color: var(--nr-green);
+  color: var(--nr-midnight);
+  font-family: var(--nr-font-body);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: -0.5px;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+main a.button:hover,
+main a.button:focus-visible {
+  background-color: var(--nr-green-light);
+  color: var(--nr-midnight);
+  text-decoration: none;
+}
+
+/* the second button of a pair is secondary (e.g. "Get Demo") */
+main p.button-container + p.button-container a.button:any-link,
+main a.button.secondary:any-link {
+  border-color: var(--nr-ink-55);
+  background-color: var(--nr-ink-08);
+}
+
+main p.button-container + p.button-container a.button:hover,
+main a.button.secondary:hover {
+  background-color: var(--nr-ink-16);
+}
+
+@media (width < 900px) {
+  main p.button-container {
+    display: flex;
+    margin-right: 0;
+  }
+
+  main p.button-container + p.button-container {
+    margin-top: 8px;
+  }
+
+  main a.button:any-link {
+    width: 100%;
+  }
+}
+
+/* sections */
+main > .section {
+  margin: 0;
+  padding: var(--nr-section-padding) 0;
+  min-height: 0;
+}
+
+main > .section > div {
+  box-sizing: border-box;
+  max-width: var(--nr-content-max-width);
+  margin: 0 auto;
+  padding: 0 var(--nr-gutter);
+}
+
+main > .section > .default-content-wrapper > :last-child {
+  margin-bottom: 0;
+}
+
+main > .section.dark {
+  background-color: var(--nr-midnight);
+  color: var(--nr-cream);
+}
+
+main > .section.dark a.button:any-link {
+  border-color: transparent;
+}
+
+main > .section.sky-blue {
+  background-color: var(--nr-sky);
+  color: var(--nr-midnight);
+}
+
+main > .section.sky-blue a.button:any-link {
+  border-color: var(--nr-ink-55);
+  background-color: var(--nr-ink-08);
+}
+
+main > .section.sky-blue a.button:hover {
+  background-color: var(--nr-ink-16);
+}
+
+/* split: default content beside the block (7/5 columns on desktop) */
+@media (width >= 900px) {
+  main > .section.split {
+    display: grid;
+    grid-template-columns: minmax(0, 816fr) minmax(0, 568fr);
+    column-gap: 24px;
+    box-sizing: border-box;
+    max-width: var(--nr-content-max-width);
+    margin: 0 auto;
+    padding: 0 0 0 var(--nr-gutter);
+  }
+
+  main > .section.split > div {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  main > .section.split > .default-content-wrapper {
+    align-self: end;
+    padding-bottom: 96px;
+  }
+
+  main > .section.dark.split {
+    grid-template-columns: 288px minmax(0, 1fr);
+    max-width: none;
+    padding: 0;
+  }
+
+  main > .section.dark.split > .default-content-wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-self: stretch;
+    padding: 72px 24px 24px 64px;
+  }
+}
+
+/* home hero: lead paragraph after the display headline */
+main > .section.split > .default-content-wrapper > h1 + p {
+  font-size: var(--nr-lead-size);
+  font-weight: 600;
+  line-height: var(--nr-lead-line-height);
+  letter-spacing: var(--nr-lead-tracking);
+}
+
+main > .section.split > .default-content-wrapper > h1 + p + p.button-container,
+main > .section.split > .default-content-wrapper > h1 + p + p.button-container + p.button-container {
+  margin-top: 0;
+}
+
+@media (width < 900px) {
+  main > .section.split:first-child > .default-content-wrapper {
+    padding-top: calc(var(--nav-height) + var(--nr-section-padding));
+    padding-bottom: 32px;
+  }
+}
+
+/* logo strip caption ("Trusted by the world's best") */
+main > .section.dark.split > .default-content-wrapper > p:first-child {
+  margin-bottom: 8px;
+  color: var(--nr-sand);
+  font-size: 24px;
+  font-weight: 640;
+  line-height: 28px;
+  letter-spacing: -1px;
+}
+
+main > .section.dark.split a.button:any-link {
+  border: 0;
+  background-color: var(--nr-charcoal);
+  color: var(--nr-sand);
+}
+
+main > .section.dark.split p.button-container {
+  margin-top: 0;
+}
+
+@media (width < 900px) {
+  main > .section.dark.split > .default-content-wrapper {
+    padding: 40px 20px 0;
+  }
+}
+
+@media (width >= 900px) {
+  main > .section.dark.split a.button:any-link {
+    padding: 0;
+    background: none;
+    font-size: 15px;
+    line-height: 20px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+/* eyebrow: short uppercase label with a coloured pixel, before a heading or a block */
+main .default-content-wrapper > p:first-child:has(+ h2),
+main > .section.cards-resource-container > .default-content-wrapper:first-child > p:only-child {
+  font-family: var(--nr-font-heading);
+  font-size: var(--nr-eyebrow-size);
+  font-weight: 800;
+  line-height: 24px;
+  letter-spacing: 0.25px;
+  text-transform: uppercase;
+  margin-bottom: 32px;
+}
+
+main .default-content-wrapper > p:first-child:has(+ h2)::before,
+main > .section.cards-resource-container > .default-content-wrapper:first-child > p:only-child::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 14px;
+  margin-right: 8px;
+  background-color: var(--nr-green);
+}
+
+main > .section.dark:has(+ .tabs-image-toggle-container) .default-content-wrapper > p:first-child::before {
+  background-color: var(--nr-sea);
+}
+
+main > .section.cards-resource-container > .default-content-wrapper:first-child > p:only-child::before {
+  background-color: var(--nr-ember);
+}
+
+/* section intro: eyebrow + heading on the left, CTA on the right */
+@media (width >= 900px) {
+  main > .section.dark:not(.split) > .default-content-wrapper:only-child:has(> h2) {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: 24px;
+    align-items: end;
+  }
+
+  main > .section.dark:not(.split) > .default-content-wrapper:only-child:has(> h2) > * {
+    grid-column: 1;
+  }
+
+  main > .section.dark:not(.split) > .default-content-wrapper:only-child:has(> h2) > p.button-container {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: end;
+    justify-self: end;
+    margin: 0 0 32px;
+  }
+
+  main > .section.dark:not(.split) > .default-content-wrapper:only-child:has(> p.button-container ~ p:not(.button-container)) {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+
+  main > .section.dark:not(.split) > .default-content-wrapper:only-child:has(> h2) > p.button-container ~ p:not(.button-container) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* banner statement (IDC MarketScape) */
+main > .section.sky-blue > .default-content-wrapper > p:not(.button-container) {
+  max-width: 66%;
+  font-size: var(--nr-statement-size);
+  font-weight: 600;
+  line-height: var(--nr-statement-line-height);
+  letter-spacing: var(--nr-statement-tracking);
+}
+
+@media (width >= 900px) {
+  main > .section.sky-blue > .default-content-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  main > .section.sky-blue > .default-content-wrapper > p:not(.button-container) {
+    margin: 0;
+  }
+
+  main > .section.sky-blue p.button-container {
+    margin: 0;
+  }
+}
+
+@media (width < 900px) {
+  main > .section.sky-blue > .default-content-wrapper > p:not(.button-container) {
+    max-width: none;
+  }
+}
+
+/* figure caption under a section intro ("Visibility across AI and traditional apps") */
+main > .section.dark > .default-content-wrapper > p.button-container ~ p:not(.button-container) {
+  margin-top: 48px;
+  color: rgb(229 228 216 / 67%);
+  font-family: var(--nr-font-mono);
+  font-size: 14px;
+  line-height: 20px;
+  text-transform: uppercase;
+}
+
+/* blocks that own their spacing */
+main > .section.carousel-highlights-container,
+main > .section.cards-logos-container,
+main > .section.tabs-product-container,
+main > .section.cards-icon-container,
+main > .section.cards-ticker-container {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+@media (width < 900px) {
+  main a.button:any-link {
+    font-size: 20px;
+  }
+}

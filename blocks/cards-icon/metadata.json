@@ -1,0 +1,22 @@
+{
+  "variantName": "cards-icon",
+  "baseBlock": "cards",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "summary": "Three text tiles with small icon, bold title and description, vertical dividers, no photo",
+    "purpose": "Row of feature tiles, each with a small icon, a title and a short description, separated by vertical dividers"
+  },
+  "contentPattern": {
+    "rows": "one row per card",
+    "cells": [
+      "Small icon (optional)",
+      "Bold title and description, optional CTA"
+    ],
+    "structure": "cell 1: Small icon (optional); cell 2: Bold title and description, optional CTA"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "sourceUrl": "https://newrelic.com/",
+  "usage": "Row of feature tiles, each with a small icon, a title and a short description, separated by vertical dividers.",
+  "reuseGuidance": "Use for 2-4 feature or benefit tiles without photos. For photo cards use cards or cards-resource."
+}

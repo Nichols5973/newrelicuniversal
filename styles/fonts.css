@@ -4635,37 +4635,39 @@
  
 
 
- /* Adobe Clean Fonts */
- @font-face {
-  font-family: 'Adobe Clean';
+/* New Relic fonts (self-hosted copies of the source site's variable fonts; SIL OFL) */
+@font-face {
+  font-family: 'Mona Sans';
+  font-style: normal;
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
   font-display: swap;
-  src: url('../fonts/AdobeCleanRegular.woff') format('woff');
-}
- @font-face {
-  font-family: 'Adobe Clean Light';
-  font-display: swap;
-  src: url('../fonts/AdobeCleanLight.woff') format('woff');
-}
- @font-face {
-  font-family: 'Adobe Clean Bold';
-  font-display: swap;
-  src: url('../fonts/AdobeCleanBold.woff') format('woff');
+  src: url('../fonts/mona-sans-vf.woff2') format('woff2');
 }
 
 @font-face {
-  font-family: 'Adobe Clean Extra Bold';
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 100 900;
   font-display: swap;
-  src: url('../fonts/AdobeCleanExtraBold.woff') format('woff');
+  src: url('../fonts/inter-variable.woff2') format('woff2');
 }
 
 @font-face {
-  font-family: 'Adobe Clean Black';
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 400;
   font-display: swap;
-  src: url('../fonts/AdobeCleanBlack.woff') format('woff');
+  src: url('../fonts/geist-mono-400.woff2') format('woff2');
 }
 
-
- 
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../fonts/geist-mono-500.woff2') format('woff2');
+}
 
 /* stylelint-disable max-line-length */
 @font-face {

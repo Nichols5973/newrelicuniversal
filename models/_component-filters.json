@@ -35,7 +35,18 @@
       "text",
       "title",
       "title-block",
-      "video"
+      "video",
+      "carousel-highlights",
+      "cards-logos",
+      "cards-icon",
+      "cards-resource",
+      "cards-ticker",
+      "tabs-product",
+      "tabs-image-toggle",
+      "hero-display",
+      "dynamic-media-image",
+      "dynamic-media-video",
+      "fragment-list"
     ]
   },
   {
@@ -60,7 +71,98 @@
       "text",
       "title",
       "title-block",
-      "video"
+      "video",
+      "dynamic-media-video"
+    ]
+  },
+  {
+    "id": "carousel-highlights",
+    "components": [
+      "carousel-highlights-slide"
+    ]
+  },
+  {
+    "id": "cards-logos",
+    "components": [
+      "cards-logos-card"
+    ]
+  },
+  {
+    "id": "cards-icon",
+    "components": [
+      "cards-icon-card"
+    ]
+  },
+  {
+    "id": "cards-resource",
+    "components": [
+      "cards-resource-card"
+    ]
+  },
+  {
+    "id": "cards-ticker",
+    "components": [
+      "cards-ticker-card"
+    ]
+  },
+  {
+    "id": "tabs-product",
+    "components": [
+      "tabs-product-item"
+    ]
+  },
+  {
+    "id": "tabs-image-toggle",
+    "components": [
+      "tabs-image-toggle-item"
+    ]
+  },
+  {
+    "id": "accordion",
+    "components": [
+      "accordion-item"
+    ]
+  },
+  {
+    "id": "carousel",
+    "components": [
+      "card"
+    ]
+  },
+  {
+    "id": "tabs",
+    "components": [
+      "tabs-item"
+    ]
+  },
+  {
+    "id": "form",
+    "components": [
+      "captcha",
+      "checkbox",
+      "checkbox-group",
+      "date-input",
+      "drop-down",
+      "email",
+      "file-input",
+      "form-accordion",
+      "form-button",
+      "form-fragment",
+      "form-image",
+      "form-modal",
+      "form-reset-button",
+      "form-submit-button",
+      "number-input",
+      "panel",
+      "password",
+      "plain-text",
+      "radio-group",
+      "rating",
+      "telephone-input",
+      "text-input",
+      "tnc",
+      "wizard",
+      "range"
     ]
   }
 ]

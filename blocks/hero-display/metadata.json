@@ -1,0 +1,22 @@
+{
+  "variantName": "hero-display",
+  "baseBlock": "hero",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "summary": "Pattern background, giant condensed display lines offset diagonally with highlight, CTA",
+    "purpose": "Closing call-to-action banner over a pattern background, with giant display lines offset diagonally, sub copy and a CTA"
+  },
+  "contentPattern": {
+    "rows": "row 1 background image, row 2 text",
+    "cells": [
+      "Background image",
+      "Display lines (short all-caps paragraphs), sub copy, CTA link"
+    ],
+    "structure": "row 1: Background image; row 2: Display lines (short all-caps paragraphs), sub copy, CTA link"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "sourceUrl": "https://newrelic.com/",
+  "usage": "Closing call-to-action banner over a pattern background, with giant display lines offset diagonally, sub copy and a CTA.",
+  "reuseGuidance": "Use for bold end-of-page sign-up banners. Write display lines as short all-caps (or fully bold) paragraphs; for a standard page-top hero use hero."
+}

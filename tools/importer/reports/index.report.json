@@ -1,0 +1,19 @@
+{
+  "status": "success",
+  "url": "https://newrelic.com/",
+  "path": "index",
+  "timestamp": "2026-12-01T22:59:53.511Z",
+  "title": "AI-powered Observability",
+  "template": "home",
+  "blocks": [
+    "carousel-highlights",
+    "cards-logos",
+    "tabs-product",
+    "tabs-image-toggle",
+    "cards-icon",
+    "cards-resource",
+    "hero-display",
+    "cards-ticker"
+  ],
+  "importScript": "e8f950de47fb"
+}

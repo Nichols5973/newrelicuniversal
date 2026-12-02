@@ -1,0 +1,119 @@
+/* full-bleed ticker: the source strip spans the whole viewport */
+main .section .cards-ticker-wrapper {
+  max-width: none;
+  padding: 0;
+}
+
+.cards-ticker {
+  overflow: hidden;
+  padding: 36px 0;
+  color: var(--nr-midnight);
+  font-family: var(--nr-font-body);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 25px;
+  letter-spacing: -0.5px;
+  font-feature-settings: 'calt' 0;
+  font-variation-settings: 'opsz' 14;
+  white-space: nowrap;
+}
+
+.cards-ticker .cards-ticker-track {
+  display: flex;
+  width: max-content;
+}
+
+.cards-ticker.is-scrolling .cards-ticker-track {
+  animation: cards-ticker-marquee var(--cards-ticker-duration, 60s) linear infinite;
+}
+
+.cards-ticker.is-scrolling:hover .cards-ticker-track {
+  animation-play-state: paused;
+}
+
+/* trailing padding equals the gap so -50% lands exactly on the clone */
+.cards-ticker .cards-ticker-list {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 24px;
+  margin: 0;
+  padding: 0 24px 0 0;
+  list-style: none;
+}
+
+.cards-ticker .cards-ticker-item {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 24px;
+}
+
+.cards-ticker .cards-ticker-icon {
+  flex: 0 0 auto;
+}
+
+.cards-ticker .cards-ticker-icon.empty {
+  display: none;
+}
+
+.cards-ticker .cards-ticker-icon picture {
+  display: block;
+}
+
+.cards-ticker .cards-ticker-icon img,
+.cards-ticker .cards-ticker-icon .icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.cards-ticker .cards-ticker-icon p,
+.cards-ticker .cards-ticker-text p {
+  margin: 0;
+}
+
+@keyframes cards-ticker-marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (width >= 900px) {
+  .cards-ticker .cards-ticker-item {
+    margin: 0;
+  }
+}
+
+@media (width >= 1280px) {
+  .cards-ticker {
+    font-size: 16px;
+    line-height: 22px;
+  }
+}
+
+@media (width >= 1440px) {
+  .cards-ticker {
+    font-size: var(--nr-body-size);
+    line-height: var(--nr-body-line-height);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cards-ticker {
+    overflow-x: auto;
+  }
+
+  .cards-ticker.is-scrolling .cards-ticker-track {
+    animation: none;
+  }
+
+  .cards-ticker .cards-ticker-list[aria-hidden='true'] {
+    display: none;
+  }
+}

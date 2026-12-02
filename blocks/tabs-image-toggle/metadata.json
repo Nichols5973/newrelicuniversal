@@ -1,0 +1,22 @@
+{
+  "variantName": "tabs-image-toggle",
+  "baseBlock": "tabs",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "summary": "Pill segmented toggle below a full-width image, swaps between two images on graph-paper backdrop",
+    "purpose": "Full-width image with a pill segmented toggle below that switches between two or more images"
+  },
+  "contentPattern": {
+    "rows": "one row per tab",
+    "cells": [
+      "Option label (e.g. With New Relic)",
+      "Image for that option"
+    ],
+    "structure": "cell 1: Option label (e.g. With New Relic); cell 2: Image for that option"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "sourceUrl": "https://newrelic.com/",
+  "usage": "Full-width image with a pill segmented toggle below that switches between two or more images.",
+  "reuseGuidance": "Use for before/after or comparison visuals. For text-rich tab panels use tabs-product."
+}

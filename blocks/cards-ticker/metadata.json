@@ -1,0 +1,22 @@
+{
+  "variantName": "cards-ticker",
+  "baseBlock": "cards",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "summary": "Single-line auto-scrolling marquee of tiny icon + short text items",
+    "purpose": "Single-line auto-scrolling ticker of short capability statements, each with a tiny icon"
+  },
+  "contentPattern": {
+    "rows": "one row per card",
+    "cells": [
+      "Tiny icon (optional)",
+      "Short text"
+    ],
+    "structure": "cell 1: Tiny icon (optional); cell 2: Short text"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "sourceUrl": "https://newrelic.com/",
+  "usage": "Single-line auto-scrolling ticker of short capability statements, each with a tiny icon.",
+  "reuseGuidance": "Use for short one-line statements in a moving band. For logos use cards-logos."
+}

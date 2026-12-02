@@ -11,48 +11,46 @@
       "accordion",
       "action-button",
       "button",
+      "button",
       "cards",
       "carousel",
       "columns",
       "contentfragment",
       "download-list",
+      "dm-asset",
       "dm-template",
-      "dynamic-media-image",
-      "dynamic-media-video",
+      "embed-adaptive-form",
+      "find-a-doctor",
+      "forex",
+      "form",
       "fragment",
       "hero",
       "image",
       "promotion",
       "quote",
+      "search",
+      "separator",
+      "tabs",
       "teaser",
       "text",
       "title",
       "title-block",
       "video",
-      "search",
-      "separator",
-      "tabs",
-      "form",
-      "forex",
-      "embed-adaptive-form",
-      "find-a-doctor",
+      "carousel-highlights",
+      "cards-logos",
+      "cards-icon",
+      "cards-resource",
+      "cards-ticker",
+      "tabs-product",
+      "tabs-image-toggle",
+      "hero-display",
+      "dynamic-media-image",
+      "dynamic-media-video",
       "fragment-list"
     ]
   },
   {
-    "id": "accordion",
-    "components": [
-      "accordion-item"
-    ]
-  },
-  {
     "id": "cards",
-    "components": [
-      "card"
-    ]
-  },
-  {
-    "id": "carousel",
     "components": [
       "card"
     ]
@@ -67,12 +65,68 @@
     "id": "column",
     "components": [
       "button",
+      "dm-asset",
+      "dm-template",
       "image",
       "text",
       "title",
       "title-block",
       "video",
       "dynamic-media-video"
+    ]
+  },
+  {
+    "id": "carousel-highlights",
+    "components": [
+      "carousel-highlights-slide"
+    ]
+  },
+  {
+    "id": "cards-logos",
+    "components": [
+      "cards-logos-card"
+    ]
+  },
+  {
+    "id": "cards-icon",
+    "components": [
+      "cards-icon-card"
+    ]
+  },
+  {
+    "id": "cards-resource",
+    "components": [
+      "cards-resource-card"
+    ]
+  },
+  {
+    "id": "cards-ticker",
+    "components": [
+      "cards-ticker-card"
+    ]
+  },
+  {
+    "id": "tabs-product",
+    "components": [
+      "tabs-product-item"
+    ]
+  },
+  {
+    "id": "tabs-image-toggle",
+    "components": [
+      "tabs-image-toggle-item"
+    ]
+  },
+  {
+    "id": "accordion",
+    "components": [
+      "accordion-item"
+    ]
+  },
+  {
+    "id": "carousel",
+    "components": [
+      "card"
     ]
   },
   {

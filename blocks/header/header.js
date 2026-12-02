@@ -1,630 +1,481 @@
-import { getMetadata, fetchPlaceholders } from '../../scripts/aem.js';
-import { loadFragment } from '../fragment/fragment.js';
-import { getHostname } from '../../scripts/utils.js';
+// Breakpoint at which the full desktop header (pills + megamenus) is shown.
+const isDesktop = window.matchMedia('(width >= 1200px)');
 
-import {
-  getNavigationMenu, formatNavigationJsonData,
-} from './navigation.js';
-import {
-  getLanguage, getSiteName, TAG_ROOT, PATH_PREFIX, SUPPORTED_LANGUAGES, computeLocalizedUrl, discoverLanguagesFromPlaceholders,
-} from '../../scripts/utils.js';
-import {
-  button,
-  div,
-  img,
-  span,
-  a,
-} from '../../scripts/dom-helpers.js';
+// Lists with more items than this (and no descriptions) flow into two sub-columns.
+const SPLIT_LIST_THRESHOLD = 8;
 
-import { isAuthorEnvironment } from '../../scripts/scripts.js';
+let panelCount = 0;
 
-// media query match that indicates mobile/tablet width
-const isDesktop = window.matchMedia('(min-width: 900px)');
-const siteName = await getSiteName();
-
-function closeOnEscape(e) {
-  if (e.code === 'Escape') {
-    const nav = document.getElementById('nav');
-    const navSections = nav.querySelector('.nav-sections');
-    const navSectionExpanded = navSections.querySelector('[aria-expanded="true"]');
-    if (navSectionExpanded && isDesktop.matches) {
-      // eslint-disable-next-line no-use-before-define
-      toggleAllNavSections(navSections);
-      navSectionExpanded.focus();
-    } else if (!isDesktop.matches) {
-      // eslint-disable-next-line no-use-before-define
-      toggleMenu(nav, navSections);
-      nav.querySelector('button').focus();
-    }
-  }
-}
-
-function closeOnFocusLost(e) {
-  const nav = e.currentTarget;
-  if (!nav.contains(e.relatedTarget)) {
-    const navSections = nav.querySelector('.nav-sections');
-    const navSectionExpanded = navSections.querySelector('[aria-expanded="true"]');
-    if (navSectionExpanded && isDesktop.matches) {
-      // eslint-disable-next-line no-use-before-define
-      toggleAllNavSections(navSections, false);
-    } else if (!isDesktop.matches) {
-      // eslint-disable-next-line no-use-before-define
-      toggleMenu(nav, navSections, false);
-    }
-  }
-}
-
-function openOnKeydown(e) {
-  const focused = document.activeElement;
-  const isNavDrop = focused.className === 'nav-drop';
-  if (isNavDrop && (e.code === 'Enter' || e.code === 'Space')) {
-    const dropExpanded = focused.getAttribute('aria-expanded') === 'true';
-    // eslint-disable-next-line no-use-before-define
-    toggleAllNavSections(focused.closest('.nav-sections'));
-    focused.setAttribute('aria-expanded', dropExpanded ? 'false' : 'true');
-  }
-}
-
-function focusNavSection() {
-  document.activeElement.addEventListener('keydown', openOnKeydown);
+/**
+ * Fetches the nav fragment. Metadata-independent dual fetch:
+ * /content first (local preview / aem up), then the site root (DA/EDS production).
+ * @returns {Promise<{doc: Document, base: string}|null>}
+ */
+async function fetchNav() {
+  let resp = await fetch('/content/nav.plain.html');
+  if (!resp.ok) resp = await fetch('/nav.plain.html');
+  if (!resp.ok) return null;
+  const html = await resp.text();
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  return { doc, base: resp.url || window.location.href };
 }
 
 /**
- * Toggles all nav sections
- * @param {Element} sections The container element
- * @param {Boolean} expanded Whether the element should be expanded or collapsed
+ * Rewrites relative image paths so they resolve against the fragment URL
+ * (images/x.svg next to nav.plain.html), not against the current page.
+ * @param {Element} root
+ * @param {string} base
  */
-function toggleAllNavSections(sections, expanded = false) {
-    const navSections = sections.querySelectorAll('.nav-sections .default-content-wrapper > ul > li');
-    if (navSections && navSections.length > 0) {
-      navSections.forEach((section) => {
-        section.setAttribute('aria-expanded', expanded);
-      });
-    }
-}
-
-async function overlayLoad(navSections) {
-  const langCode = getLanguage();
-  const placeholdersData = await fetchLanguagePlaceholders();
-  const navOverlay = navSections.querySelector(constants.NAV_MENU_OVERLAY_WITH_SELECTOR);
-  if (!navOverlay) {
-    const structuredNav = formatNavigationJsonData(window.navigationData[`/${langCode}`]);
-    // Add navigation menu to header
-    navSections.append(getNavigationMenu(structuredNav, placeholdersData));
-  }
-  const rightColumn = navSections.querySelector('.nav-menu-column.right');
-  const leftColumn = navSections.querySelector('.nav-menu-column.left');
-  isDesktop.addEventListener('change', () => closesideMenu(leftColumn, rightColumn));
-  document.body.addEventListener('click', (e) => closesearchbar(e, navSections));
-  document.body.addEventListener('keydown', (e) => closesearchbar(e, navSections));
-}
-
-/**
- * Toggles the entire nav
- * @param {Element} nav The container element
- * @param {Element} navSections The nav sections within the container element
- * @param {*} forceExpanded Optional param to force nav expand behavior when not null
- */
-async function toggleMenu(nav, navSections, forceExpanded = null) {
-
-  /*
-  if (window.navigationData) {
-    await overlayLoad(navSections);
-  } else {
-    return;
-  }*/
-  
-  const expanded = forceExpanded !== null ? !forceExpanded : nav.getAttribute('aria-expanded') === 'true';
-  const button = nav.querySelector('.nav-hamburger button');
-  document.body.style.overflowY = (expanded || isDesktop.matches) ? '' : 'hidden';
-  nav.setAttribute('aria-expanded', expanded ? 'false' : 'true');
-  toggleAllNavSections(navSections, expanded || isDesktop.matches ? 'false' : 'true');
-  button.setAttribute('aria-label', expanded ? 'Open navigation' : 'Close navigation');
-  // enable nav dropdown keyboard accessibility
-  const navDrops = navSections.querySelectorAll('.nav-drop');
-  if (isDesktop.matches) {
-    navDrops.forEach((drop) => {
-      if (!drop.hasAttribute('tabindex')) {
-        drop.setAttribute('tabindex', 0);
-        drop.addEventListener('focus', focusNavSection);
-      }
-    });
-  } else {
-    navDrops.forEach((drop) => {
-      drop.removeAttribute('tabindex');
-      drop.removeEventListener('focus', focusNavSection);
-    });
-  }
-
-  // enable menu collapse on escape keypress
-  if (!expanded || isDesktop.matches) {
-    // collapse menu on escape press
-    window.addEventListener('keydown', closeOnEscape);
-    // collapse menu on focus lost
-    nav.addEventListener('focusout', closeOnFocusLost);
-  } else {
-    window.removeEventListener('keydown', closeOnEscape);
-    nav.removeEventListener('focusout', closeOnFocusLost);
-  }
-}
-
-
-function settingAltTextForSearchIcon() {
-  const searchImage = document.querySelector('.icon-search-light');
-  if (!searchImage) {
-    // eslint-disable-next-line no-console
-    console.debug('header: .icon-search-light not found; skipping search icon init');
-    return;
-  }
-  searchImage.style.cursor = 'pointer';
-  searchImage.addEventListener('click', () => {
-    createSearchBox();
+function resolveImages(root, base) {
+  root.querySelectorAll('img[src]').forEach((img) => {
+    const url = new URL(img.getAttribute('src'), base);
+    img.src = url.origin === window.location.origin ? url.pathname : url.href;
+    img.loading = 'lazy';
   });
-  searchImage.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') {
-      createSearchBox();
-      e.currentTarget.nextElementSibling.focus();
-    }
-  });
-  //searchImage.setAttribute('title', listOfAllPlaceholdersData.searchAltText || 'Search');
 }
 
-
-function handleEnterKey(event) {
-  if (event.key !== 'Enter') return;
-  const inputValue = document.querySelector('.search-container input').value;
-  //const url = (listOfAllPlaceholdersData.searchRedirectUrl || 'https://wknd.site/en/search?q=') + inputValue;
-  
-  const url = `/content/${siteName}/search-results.html?q=`+ inputValue;
-
-  if (inputValue) window.location.href = url;
+function el(tag, className, attrs = {}) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  Object.entries(attrs).forEach(([k, v]) => node.setAttribute(k, v));
+  return node;
 }
 
-function createSearchBox() {
-  const navWrapper = document.querySelector('.nav-wrapper');
-  const headerWrapper = document.querySelector('.header-wrapper');
-  const navTools = document.querySelector('.nav-tools p');
-  let searchContainer = headerWrapper.querySelector('.search-container');
-  let cancelContainer = navWrapper.querySelector('.cancel-container');
-  let overlay = document.querySelector('.overlay');
-  const searchImage = document.querySelector('.icon-search-light');
-  document.body.classList.add('no-scroll');
-  if (searchContainer) {
-    const isVisible = searchContainer.style.display !== 'none';
-    searchContainer.style.display = isVisible ? 'none' : 'flex';
-    if (cancelContainer) {
-      cancelContainer.style.display = isVisible ? 'none' : 'flex';
-    }
-    overlay.style.display = isVisible ? 'none' : 'block';
+/** Text of a node excluding a given child element (used for "link + description"). */
+function textWithout(node, exclude) {
+  return [...node.childNodes]
+    .filter((n) => n !== exclude)
+    .map((n) => n.textContent)
+    .join(' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
 
-    searchImage.style.display = isVisible ? 'block' : 'none';
-  } else {
-    cancelContainer = div(
-      {
-        class: 'cancel-container',
-        role: 'button',
-        tabindex: 0,
-        'aria-label': 'close Search Box',
-      },
-    );
-    const cancelImg = img({ class: 'cancel-image' });
-    cancelImg.src = `${window.hlx.codeBasePath}/icons/cancel.svg`;
-    cancelImg.alt = 'cancel';
-    cancelImg.style.cssText = 'display: flex; cursor: pointer;';
-    cancelContainer.addEventListener('click', () => {
-      closeSearchBox();
-    });
-    cancelContainer.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === 'Escape') {
-        closeSearchBox();
-      }
-    });
-    cancelContainer.appendChild(cancelImg);
-    navTools.appendChild(cancelContainer);
-    // Hide search icon
-    searchImage.style.display = 'none';
-    searchContainer = div({ class: 'search-container' });
-    overlay = div({ class: 'overlay' });
-    document.body.appendChild(overlay);
-    const searchInputContainer = div({ class: 'search-input-container' });
-    const searchInputBox = document.createElement('input');
-    const searchIcon = img({ class: 'search-icon' });
-    searchIcon.src = `${window.hlx.codeBasePath}/icons/search-light.svg`;
-    searchIcon.alt = 'search';
-    searchIcon.addEventListener('click', () => {
-      if (searchInputBox.value) {
-        ///window.location.href = (listOfAllPlaceholdersData.searchRedirectUrl || '<sitename>/en/search?q=') + searchInputBox.value;
-        window.location.href = `/content/${siteName}/search-results.html?q=` + searchInputBox.value;
-      }
-    });
-
-    Object.assign(searchInputBox, {
-      type: 'search',
-      id: 'search-input',
-      name: 'myInput',
-      placeholder: 'Search WKND',
-      value: '',
-      autocomplete: 'off',
-    });
-    searchInputBox.addEventListener('keydown', handleEnterKey);
-    searchInputContainer.append(searchInputBox, searchIcon);
-    const searchContainerWrapper = div({ class: 'search-input-wrapper' });
-    searchContainerWrapper.append(searchInputContainer);
-    searchContainer.appendChild(searchContainerWrapper);
-    
-    navTools.appendChild(searchContainer);
-  }
+/** Wraps a CTA label so it can run the slide-up hover animation. */
+function decorateCta(link, variant) {
+  const label = link.textContent.trim();
+  link.className = `nav-cta nav-cta-${variant}`;
+  link.textContent = '';
+  const clip = el('span', 'nav-cta-clip');
+  const text = el('span', 'nav-cta-text');
+  text.textContent = label;
+  clip.append(text);
+  link.append(clip);
+  return link;
 }
 
 /**
- * Toggles the entire nav
- * @param {Element} nav The container element
- * @param {Element} navSections The nav sections within the container element
- * @param {*} forceExpanded Optional param to force nav expand behavior when not null
+ * Converts an authored <ul> of links (optionally followed by a description) or
+ * plain text items into a div-based list (role=list).
+ * @param {HTMLUListElement} ul
+ * @returns {HTMLElement}
  */
-
-function closeSearchBox() {
-  const navWrapper = document.querySelector('.nav-wrapper');
-  const headerWrapper = document.querySelector('.header-wrapper');
-  const searchContainer = headerWrapper ? headerWrapper.querySelector('.search-container') : null;
-  const cancelContainer = navWrapper ? navWrapper.querySelector('.cancel-container') : null;
-  // const overlay = document.querySelector('.overlay');
-  //const searchImage = document.querySelector('.-light');
-  const searchImage = document.querySelector('.icon-search-light');
-  // if(searchContainer){
-  //   searchContainer.style.display = 'none';
-  // }
-  if(cancelContainer){
-    cancelContainer.style.display = 'none';
-  }
-  if (searchImage) {
-    searchImage.style.display = 'flex';
-  }
-  // if (overlay) {
-  //   overlay.style.display = 'none';
-  // }
-  document.body.classList.remove('no-scroll');
-}
-
-const closeSearchOnFocusOut = (e, navTools) => {
-  const headerWrapper = document.querySelector('.header-wrapper');
-  const searchContainer = headerWrapper.querySelector('.search-container');
-
-  if (searchContainer && searchContainer.style.display !== 'none') {
-    const cancelContainer = navTools ? navTools.querySelector('.cancel-container') : null;
-    const searchImage = navTools ? navTools.querySelector('.icon-search-light') : null;
-    const isClickInside = (searchContainer && searchContainer.contains && searchContainer.contains(e.target))
-    || (cancelContainer && cancelContainer.contains && cancelContainer.contains(e.target))
-    || (searchImage && searchImage.contains && searchImage.contains(e.target));
-    if (!isClickInside) {
-      closeSearchBox();
-    }
-  }
-};
-
-async function addLogoLink(langCode) {
-
-  //urn:aemconnection:/content/wknd-universal/language-masters/en/magazine/jcr:content
-  const currentLang = langCode || getLanguage();
-  const aueResource = document.body.getAttribute('data-aue-resource')
-    ?.replace(new RegExp(`^.*?(\\/content.*?\\/${currentLang}).*$`), '$1');
-  
-  let logoLink = '';
-    if(aueResource !== null && aueResource !== undefined && aueResource !== ''){
-      logoLink = aueResource+'.html';
+function buildList(ul) {
+  const items = [...ul.children].filter((li) => li.tagName === 'LI');
+  const list = el('div', 'nav-mm-list', { role: 'list' });
+  let hasDesc = false;
+  items.forEach((li) => {
+    const row = el('div', 'nav-mm-entry', { role: 'listitem' });
+    const a = li.querySelector('a');
+    if (a) {
+      const desc = textWithout(li, a);
+      const link = el('a', 'nav-mm-link', { href: a.getAttribute('href') });
+      const title = el('span', 'nav-mm-link-title');
+      title.textContent = a.textContent.trim();
+      link.append(title);
+      if (desc) {
+        hasDesc = true;
+        const d = el('span', 'nav-mm-link-desc');
+        d.textContent = desc;
+        link.append(' ', d);
+      }
+      row.append(link);
     } else {
-      if(langCode === 'en') {
-        logoLink = window.location.origin;
-      } else {
-        logoLink = window.location.origin + `/${langCode}`;
-      }
+      row.classList.add('nav-mm-entry-text');
+      row.textContent = li.textContent.trim();
     }
-
-    try {
-      const logoImage = document.querySelector('.nav-brand img');
-      const anchor = document.createElement('a');
-      Object.assign(anchor, {
-          href: logoLink,
-          title: logoImage?.alt,
-      });
-      const picture = document.querySelector('.nav-brand picture');
-      if (picture) anchor.appendChild(picture);
-      const targetElement = document.querySelector('.nav-brand .default-content-wrapper');
-      if (targetElement) {
-          targetElement.appendChild(anchor);
-      }
-    } catch (error) {
-      console.error('Error in addLogoLink:', error);
-    }
+    list.append(row);
+  });
+  if (!hasDesc && items.length > SPLIT_LIST_THRESHOLD) list.classList.add('is-split');
+  if (hasDesc) list.classList.add('has-desc');
+  return list;
 }
-
-
-async function applyCFTheme(themeCFReference) {
-   if (!themeCFReference) return;
-  
-  const CONFIG = {
-    WRAPPER_SERVICE_URL: 'https://3635370-refdemoapigateway-stage.adobeioruntime.net/api/v1/web/ref-demo-api-gateway/fetch-cf',
-    GRAPHQL_QUERY: '/graphql/execute.json/ref-demo-eds/BrandThemeByPath',
-    EXCLUDED_THEME_KEYS: new Set(['brandSite', 'brandLogo'])
-  };
-
-  try {
-    const decodedThemeCFReference = decodeURIComponent(themeCFReference);
-    const hostnameFromPlaceholders = await getHostname();
-    const hostname = hostnameFromPlaceholders ? hostnameFromPlaceholders : getMetadata('hostname');
-    const aemauthorurl = getMetadata('authorurl') || '';
-    const aempublishurl = hostname?.replace('author', 'publish')?.replace(/\/$/, '');
-    const isAuthor = isAuthorEnvironment();
-
-    // Prepare request configuration based on environment
-    const requestConfig = isAuthor 
-      ? {
-          url: `${aemauthorurl}${CONFIG.GRAPHQL_QUERY};path=${decodedThemeCFReference};ts=${Date.now()}`,
-          method: 'GET',
-          headers: { 'Content-Type': 'application/json' }
-        }
-      : {
-          url: `${CONFIG.WRAPPER_SERVICE_URL}`,
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            graphQLPath: `${aempublishurl}${CONFIG.GRAPHQL_QUERY}`,
-            cfPath: decodedThemeCFReference,
-            variation: `master;ts=${Date.now()}`
-          })
-        };
-
-    // Fetch theme data
-    const response = await fetch(requestConfig.url, {
-      method: requestConfig.method,
-      headers: requestConfig.headers,
-      ...(requestConfig.body && { body: requestConfig.body })
-    });
-
-    if (!response.ok) {
-       console.error(`HTTP error! status: ${response.status}`);
-    }
-
-    let themeCFRes;
-
-    
-    try {
-
-
-       const responseText = await response.text();
-      
-      if (!responseText || responseText.trim() === '') {
-        console.warn('Empty response received from server');
-        return;
-      }
-      themeCFRes = JSON.parse(responseText);
-    } catch (jsonError) {
-      console.error('Error parsing JSON response:', jsonError);
-    }
-    const themeColors = themeCFRes?.data?.brandThemeByPath?.item;
-
-    if (!themeColors) {
-      console.warn('No theme data found in the response');
-      return;
-    }
-
-    // Apply theme colors to CSS variables
-    const cssVariables = Object.entries(themeColors)
-      .filter(([key, value]) => 
-        value != null && !CONFIG.EXCLUDED_THEME_KEYS.has(key)
-      )
-      .map(([key, value]) => `  --brand-${key.replace(/([A-Z])/g, '-$1').toLowerCase()}: ${value};`)
-      .join('\n');
-
-    if (cssVariables) {
-      const styleElement = document.createElement('style');
-      styleElement.textContent = `:root {\n${cssVariables}\n}`;
-      document.head.appendChild(styleElement);
-    }
-
-  } catch (error) {
-    console.error('Error applying theme:', error);
-  }
-}
-
 
 /**
- * loads and decorates the header, mainly the nav
+ * Builds the feature card that opens every megamenu: heading, eyebrow
+ * (a <code> paragraph), copy, CTA and artwork. Artwork authored before the
+ * heading becomes the card background; artwork authored inside the copy stays
+ * an inline image laid out as a cover layer.
+ * @param {Element[]} nodes
+ */
+function buildFeature(nodes) {
+  const card = el('div', 'nav-mm-feature');
+  const body = el('div', 'nav-mm-feature-body');
+  let seenHeading = false;
+  const afterEyebrow = [];
+  let leadBeforeEyebrow = null;
+  let eyebrowSeen = false;
+  nodes.forEach((node) => {
+    const img = node.querySelector && node.querySelector('img');
+    const link = node.querySelector && node.querySelector('a');
+    if (node.tagName === 'H2') {
+      seenHeading = true;
+      node.className = 'nav-mm-feature-heading';
+      card.append(node);
+    } else if (img && !node.textContent.trim()) {
+      if (!seenHeading) {
+        card.style.backgroundImage = `url("${img.getAttribute('src')}")`;
+        card.classList.add('has-bg');
+      } else {
+        const art = el('div', 'nav-mm-feature-art');
+        art.append(img);
+        card.append(art);
+      }
+    } else if (link && node.textContent.trim() === link.textContent.trim()) {
+      const ctaWrap = el('div', 'nav-mm-feature-action');
+      ctaWrap.append(decorateCta(link, 'primary'));
+      card.append(ctaWrap);
+    } else if (node.querySelector && node.querySelector('code')) {
+      eyebrowSeen = true;
+      const eyebrow = el('p', 'nav-mm-eyebrow');
+      eyebrow.textContent = node.textContent.trim();
+      body.append(eyebrow);
+    } else if (node.tagName === 'P') {
+      const p = el('p', 'nav-mm-feature-text');
+      p.textContent = node.textContent.trim();
+      if (!eyebrowSeen) leadBeforeEyebrow = p;
+      else afterEyebrow.push(p);
+      body.append(p);
+    }
+  });
+  if (leadBeforeEyebrow) leadBeforeEyebrow.classList.add('is-lead');
+  if (afterEyebrow.length === 1) afterEyebrow[0].classList.add('is-lead');
+  else afterEyebrow.forEach((p) => p.classList.add('is-row'));
+  if (!card.classList.contains('has-bg')) card.classList.add('has-art');
+  const action = card.querySelector('.nav-mm-feature-action');
+  if (action) card.insertBefore(body, action);
+  else card.append(body);
+  return card;
+}
+
+/** Splits nodes into groups that each start with a heading of the given tag. */
+function groupBy(nodes, tag) {
+  const groups = [];
+  nodes.forEach((node) => {
+    if (node.tagName === tag) groups.push({ heading: node, nodes: [] });
+    else if (groups.length) groups[groups.length - 1].nodes.push(node);
+  });
+  return groups;
+}
+
+/** Activates one category pane in a tabbed megamenu. */
+function activatePane(menu, index) {
+  menu.querySelectorAll('.nav-mm-cat').forEach((btn, i) => {
+    btn.setAttribute('aria-selected', i === index ? 'true' : 'false');
+    btn.tabIndex = i === index ? 0 : -1;
+  });
+  menu.querySelectorAll('.nav-mm-pane').forEach((pane, i) => {
+    pane.hidden = i !== index;
+  });
+}
+
+/**
+ * Tabbed layout: one h3 (sidebar title) followed by h4 + list groups. The
+ * sidebar lists the h4s; hovering/clicking one swaps the pane on the right.
+ */
+function buildTabbed(inner, headingNode, rest) {
+  inner.classList.add('nav-mm-tabbed');
+  const cats = el('div', 'nav-mm-cats');
+  const head = el('div', 'nav-mm-colhead');
+  head.append(headingNode);
+  cats.append(head);
+  const catList = el('ul', 'nav-mm-cat-list', { role: 'tablist', 'aria-orientation': 'vertical' });
+  const panes = el('div', 'nav-mm-panes');
+  groupBy(rest, 'H4').forEach((group, i) => {
+    const id = `${inner.id}-pane-${i}`;
+    const li = el('li');
+    const btn = el('button', 'nav-mm-cat', {
+      type: 'button', role: 'tab', 'aria-controls': id, id: `${id}-tab`,
+    });
+    const label = el('span');
+    label.textContent = group.heading.textContent.trim();
+    btn.append(label);
+    li.append(btn);
+    catList.append(li);
+    const pane = el('div', 'nav-mm-pane', { id, role: 'tabpanel', 'aria-labelledby': `${id}-tab` });
+    const paneHead = el('div', 'nav-mm-colhead');
+    paneHead.append(group.heading);
+    pane.append(paneHead);
+    group.nodes.forEach((n) => { if (n.tagName === 'UL') pane.append(buildList(n)); });
+    panes.append(pane);
+    const activate = () => activatePane(inner, i);
+    btn.addEventListener('mouseenter', activate);
+    btn.addEventListener('focus', activate);
+    btn.addEventListener('click', activate);
+  });
+  cats.append(catList);
+  inner.append(cats, panes);
+  activatePane(inner, 0);
+}
+
+/**
+ * Column layout: each h3 starts a column; a column may contain an h4
+ * sub-heading, a list and a CTA paragraph.
+ */
+function buildColumns(inner, rest) {
+  inner.classList.add('nav-mm-columns');
+  const groups = groupBy(rest, 'H3');
+  inner.style.setProperty('--nav-mm-cols', groups.length);
+  groups.forEach((group) => {
+    const col = el('div', 'nav-mm-column');
+    const head = el('div', 'nav-mm-colhead');
+    head.append(group.heading);
+    col.append(head);
+    const body = el('div', 'nav-mm-colbody');
+    group.nodes.forEach((n) => {
+      const link = n.querySelector && n.querySelector('a');
+      if (n.tagName === 'UL') body.append(buildList(n));
+      else if (n.tagName === 'H4') {
+        n.className = 'nav-mm-subheading';
+        body.append(n);
+      } else if (link) {
+        const wrap = el('div', 'nav-mm-column-action');
+        wrap.append(decorateCta(link, 'outline'));
+        col.classList.add('has-action');
+        body.append(wrap);
+      }
+    });
+    col.append(body);
+    inner.append(col);
+  });
+}
+
+/**
+ * Builds one megamenu from an authored section:
+ * label paragraph, feature card content (until the first h3), then groups.
+ */
+function buildMegamenu(section) {
+  const nodes = [...section.children];
+  const labelNode = nodes.shift();
+  const label = labelNode.textContent.trim();
+  panelCount += 1;
+  const id = `nav-megamenu-${panelCount}`;
+
+  const item = el('li', 'nav-item');
+  const trigger = el('button', 'nav-trigger', {
+    type: 'button', 'aria-expanded': 'false', 'aria-controls': id, 'aria-haspopup': 'true',
+  });
+  const triggerLabel = el('span', 'nav-trigger-label');
+  triggerLabel.textContent = label;
+  trigger.append(triggerLabel);
+  const menu = el('div', 'nav-megamenu', { id, 'aria-label': label });
+  const inner = el('div', 'nav-mm-inner', { id: `${id}-inner` });
+
+  const firstH3 = nodes.findIndex((n) => n.tagName === 'H3');
+  const featureNodes = firstH3 === -1 ? nodes : nodes.slice(0, firstH3);
+  const rest = firstH3 === -1 ? [] : nodes.slice(firstH3);
+  inner.append(buildFeature(featureNodes));
+
+  const h3s = rest.filter((n) => n.tagName === 'H3');
+  const h4s = rest.filter((n) => n.tagName === 'H4');
+  if (h3s.length === 1 && h4s.length >= 2) buildTabbed(inner, rest.shift(), rest);
+  else buildColumns(inner, rest);
+
+  menu.append(inner);
+  item.append(trigger, menu);
+  return item;
+}
+
+function closeAllMenus(header, except = null) {
+  header.querySelectorAll('.nav-trigger[aria-expanded="true"]').forEach((t) => {
+    if (t !== except) t.setAttribute('aria-expanded', 'false');
+  });
+}
+
+function closeSearch(bar) {
+  const toggle = bar.querySelector('.nav-search-toggle');
+  if (!toggle) return;
+  toggle.setAttribute('aria-expanded', 'false');
+  bar.classList.remove('is-search-open');
+}
+
+function openSearch(bar) {
+  const toggle = bar.querySelector('.nav-search-toggle');
+  closeAllMenus(bar);
+  toggle.setAttribute('aria-expanded', 'true');
+  bar.classList.add('is-search-open');
+  const input = bar.querySelector('.nav-search input');
+  if (input) input.focus();
+}
+
+/**
+ * Builds the search form (controls live in JS, copy + icons in the fragment):
+ * <p><a href="/search"><img search></a> Placeholder</p>
+ * <p><img submit> <img close></p>
+ */
+function buildSearch(searchP, iconsP) {
+  const link = searchP.querySelector('a');
+  const icon = searchP.querySelector('img');
+  const placeholder = textWithout(searchP, link) || (icon && icon.alt) || '';
+  const toggle = el('button', 'nav-search-toggle', {
+    type: 'button', 'aria-expanded': 'false', 'aria-controls': 'nav-search', 'aria-label': (icon && icon.alt) || 'Search',
+  });
+  if (icon) {
+    icon.alt = '';
+    toggle.append(icon);
+  }
+  const form = el('form', 'nav-search', {
+    id: 'nav-search', role: 'search', method: 'get', action: link ? link.getAttribute('href') : '/search',
+  });
+  const formLabel = el('label', 'nav-sr-only', { for: 'nav-search-input' });
+  formLabel.textContent = (icon && toggle.getAttribute('aria-label')) || 'Search';
+  const input = el('input', '', {
+    type: 'search', id: 'nav-search-input', name: 'q', placeholder, autocomplete: 'on',
+  });
+  const [submitImg, closeImg] = iconsP ? [...iconsP.querySelectorAll('img')] : [];
+  const submit = el('button', 'nav-search-submit', { type: 'submit', 'aria-label': (submitImg && submitImg.alt) || 'Submit' });
+  const cancel = el('button', 'nav-search-cancel', { type: 'button', 'aria-label': (closeImg && closeImg.alt) || 'Close' });
+  if (submitImg) { submitImg.alt = ''; submit.append(submitImg); }
+  if (closeImg) { closeImg.alt = ''; cancel.append(closeImg); }
+  form.append(formLabel, input, submit, cancel);
+  return { toggle, form, cancel };
+}
+
+/** Builds the right-hand tools pill: search toggle, icon link, CTAs. */
+function buildTools(section) {
+  const tools = el('div', 'nav-tools');
+  const paras = [...section.children];
+  const searchP = paras.find((p) => p.querySelector('a[href*="search"]'));
+  const iconsP = paras.find((p) => p !== searchP && !p.querySelector('a') && p.querySelector('img'));
+  let search = null;
+  if (searchP) {
+    search = buildSearch(searchP, iconsP);
+    tools.append(search.toggle);
+  }
+  paras.filter((p) => p !== searchP && p !== iconsP).forEach((p) => {
+    const link = p.querySelector('a');
+    if (!link) return;
+    if (p.querySelector('strong')) tools.append(decorateCta(link, 'primary'));
+    else if (p.querySelector('em')) tools.append(decorateCta(link, 'secondary'));
+    else {
+      const img = link.querySelector('img');
+      const label = link.textContent.trim();
+      link.className = 'nav-icon-link';
+      link.textContent = '';
+      if (img) link.append(img);
+      const text = el('span', 'nav-sr-only');
+      text.textContent = label;
+      link.append(text);
+      link.setAttribute('aria-label', label);
+      tools.append(link);
+    }
+  });
+  return { tools, search };
+}
+
+/**
+ * loads and decorates the header
  * @param {Element} block The header block element
  */
 export default async function decorate(block) {
-  // load nav as fragment
-  //const locale = getMetadata('nav');
-
-  const themeCFReference = getMetadata('theme_cf_reference');
-  applyCFTheme(themeCFReference);
-  
-
-  
-  const navMeta = getMetadata('nav');
-  const langCode = getLanguage();
-  console.log("langCode :"+langCode);
-
-   const isAuthor = isAuthorEnvironment();
-    let navPath =`/${langCode}/nav`;
-  
-    if(isAuthor){
-      navPath = navMeta ? new URL(navMeta, window.location).pathname : `/content/${siteName}${PATH_PREFIX}/${langCode}/nav`;
-    }
-   
-
-  
-  //const navPath = navMeta ? new URL(navMeta, window.location).pathname : '/nav';
-
-  const pathSegments = window.location.pathname.split('/').filter(Boolean);
-  //console.log("pathSegments header: ", pathSegments);
-  const parentPath = pathSegments.length > 2 ? `/${pathSegments.slice(0, 3).join('/')}` : '/';
-  //console.log("parentPath header: ", parentPath);
-  //const navPath = locale ? `/${locale}/nav` : parentPath+'/nav';
-  //const navPath = parentPath=='/' ? locale ? `/${locale}/nav` : '/nav' : locale ? `/${locale}/nav` : parentPath+'/nav';
-  //console.log("navPath header: ", navPath);
-  const fragment = await loadFragment(navPath);
-
-  // decorate nav DOM
+  const nav = await fetchNav();
   block.textContent = '';
-  const nav = document.createElement('nav');
-  nav.id = 'nav';
-  while (fragment && fragment.firstElementChild) nav.append(fragment.firstElementChild);
+  if (!nav) return;
+  const { doc, base } = nav;
+  resolveImages(doc.body, base);
+  const sections = [...doc.body.children].filter((s) => s.tagName === 'DIV');
+  if (sections.length < 2) return;
+  const brandSection = sections[0];
+  const toolsSection = sections[sections.length - 1];
+  const menuSections = sections.slice(1, -1);
 
-  const classes = ['brand', 'sections', 'tools'];
-  classes.forEach((c, i) => {
-    const section = nav.children[i];
-    if (section) section.classList.add(`nav-${c}`);
+  const bar = el('div', 'header-bar');
+  const scrim = el('div', 'header-scrim', { 'aria-hidden': 'true' });
+
+  // left pill: brand + megamenu triggers (+ search form when expanded)
+  const primary = el('nav', 'nav-primary', { 'aria-label': 'Main' });
+  const menuList = el('ul', 'nav-menu');
+  const brandLink = brandSection.querySelector('a');
+  if (brandLink) {
+    const brandItem = el('li', 'nav-brand');
+    brandLink.className = 'nav-brand-link';
+    const logo = brandLink.querySelector('img');
+    if (logo) logo.loading = 'eager';
+    brandItem.append(brandLink);
+    menuList.append(brandItem);
+  }
+  menuSections.forEach((section) => menuList.append(buildMegamenu(section)));
+  primary.append(menuList);
+
+  const { tools, search } = buildTools(toolsSection);
+  if (search) primary.append(search.form);
+
+  const hamburger = el('div', 'nav-hamburger');
+  const hamburgerBtn = el('button', '', { type: 'button', 'aria-controls': 'nav-primary-menu', 'aria-label': 'Open navigation' });
+  hamburgerBtn.innerHTML = '<span class="nav-hamburger-icon"></span>';
+  hamburger.append(hamburgerBtn);
+  menuList.id = 'nav-primary-menu';
+
+  bar.append(primary, tools, hamburger);
+  block.append(bar, scrim);
+
+  // megamenu triggers: click toggles; another trigger switches panels
+  bar.querySelectorAll('.nav-trigger').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const open = trigger.getAttribute('aria-expanded') === 'true';
+      closeAllMenus(bar, trigger);
+      closeSearch(bar);
+      trigger.setAttribute('aria-expanded', open ? 'false' : 'true');
+      if (!open) {
+        const inner = trigger.nextElementSibling.querySelector('.nav-mm-tabbed');
+        if (inner) activatePane(inner, 0);
+      }
+    });
   });
 
-  const navBrand = nav.querySelector('.nav-brand');
-  const brandLink = navBrand?.querySelector('.button');
-  if (brandLink) {
-    brandLink.className = '';
-    brandLink.closest('.button-container').className = '';
-  }
-
-  const navSections = nav.querySelector('.nav-sections');
-  if (navSections) {
-    navSections.querySelectorAll(':scope .default-content-wrapper > ul > li').forEach((navSection) => {
-      if (navSection.querySelector('ul')) navSection.classList.add('nav-drop');
-      navSection.addEventListener('click', () => {
-        if (isDesktop.matches) {
-          const expanded = navSection.getAttribute('aria-expanded') === 'true';
-          toggleAllNavSections(navSections);
-          navSection.setAttribute('aria-expanded', expanded ? 'false' : 'true');
-        }
-      });
+  if (search) {
+    search.toggle.addEventListener('click', () => {
+      if (search.toggle.getAttribute('aria-expanded') === 'true') closeSearch(bar);
+      else openSearch(bar);
+    });
+    search.cancel.addEventListener('click', () => {
+      closeSearch(bar);
+      search.toggle.focus();
     });
   }
 
-  const navTools = nav.querySelector('.nav-tools');
-  if (navTools) {
-    const contentWrapper = nav.querySelector('.nav-tools > div[class = "default-content-wrapper"]');
-    // Language switcher (minimal UI)
-    try {
-      const currentLang = getLanguage();
-      const langWrap = document.createElement('div');
-      langWrap.className = 'lang-switcher';
-      const langBtn = document.createElement('button');
-      langBtn.type = 'button';
-      langBtn.className = 'lang-button';
-      langBtn.setAttribute('aria-haspopup', 'listbox');
-      langBtn.setAttribute('aria-expanded', 'false');
-      langBtn.textContent = currentLang.toUpperCase();
-      const langMenu = document.createElement('ul');
-      langMenu.className = 'lang-menu';
-      langMenu.setAttribute('role', 'listbox');
-      const langs = await discoverLanguagesFromPlaceholders();
-      const uniqueLangs = [...new Set(langs && langs.length ? langs : ['en'])];
-      if (uniqueLangs.length <= 1) {
-        langBtn.setAttribute('disabled', 'true');
-        langWrap.classList.add('single-lang');
-      }
-      const regionNames = (() => {
-        try { return new Intl.DisplayNames([navigator.language || 'en'], { type: 'region' }); } catch (e) { return null; }
-      })();
-      const languageNames = (() => {
-        try { return new Intl.DisplayNames([navigator.language || 'en'], { type: 'language' }); } catch (e) { return null; }
-      })();
+  hamburgerBtn.addEventListener('click', () => {
+    const expanded = bar.getAttribute('aria-expanded') === 'true';
+    bar.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+    hamburgerBtn.setAttribute('aria-label', expanded ? 'Open navigation' : 'Close navigation');
+  });
 
-      uniqueLangs.forEach((raw) => {
-        const code = String(raw).replace('_', '-').toLowerCase();
-        const [langPart, regionPart] = code.split('-');
-        const displayCode = `${langPart}${regionPart ? `-${regionPart}` : ''}`.toUpperCase();
-        const country = regionPart ? (regionNames ? regionNames.of(regionPart.toUpperCase()) : regionPart.toUpperCase())
-          : (languageNames ? languageNames.of(langPart) : langPart.toUpperCase());
-
-        const li = document.createElement('li');
-        li.className = 'lang-item';
-        li.setAttribute('role', 'option');
-        li.setAttribute('aria-selected', langPart === currentLang ? 'true' : 'false');
-
-        const link = document.createElement('a');
-        // Use only language segment for routing if site paths are language-based
-        link.href = computeLocalizedUrl(langPart);
-
-        const pre = document.createElement('span');
-        pre.className = 'lang-pretitle';
-        pre.textContent = displayCode;
-
-        const name = document.createElement('span');
-        name.className = 'lang-country';
-        name.textContent = country;
-
-        link.append(name, pre);
-        li.append(link);
-        langMenu.append(li);
-      });
-      langBtn.addEventListener('click', () => {
-        const expanded = langBtn.getAttribute('aria-expanded') === 'true';
-        langBtn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
-        langWrap.classList.toggle('open', !expanded);
-      });
-      document.addEventListener('click', (e) => {
-        if (!langWrap.contains(e.target)) {
-          langBtn.setAttribute('aria-expanded', 'false');
-          langWrap.classList.remove('open');
-        }
-      });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-          langBtn.setAttribute('aria-expanded', 'false');
-          langWrap.classList.remove('open');
-        }
-      });
-      langWrap.append(langBtn, langMenu);
-      const targetContainer = contentWrapper || navTools;
-      targetContainer.append(langWrap);
-    } catch (e) {
-      // eslint-disable-next-line no-console
-      console.warn('Language switcher init failed', e);
+  // click outside a panel (including the scrim) closes it
+  document.addEventListener('click', (e) => {
+    if (!bar.contains(e.target)) {
+      closeAllMenus(bar);
+      if (search && !search.form.contains(e.target)) closeSearch(bar);
+      return;
     }
-    // Close Search Container on Focus out
-    document.addEventListener('click', (e) => {
-      closeSearchOnFocusOut(e, navTools);
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Tab') {
-        const headerWrapper = document.querySelector('.header-wrapper');
-        const searchContainer = headerWrapper ? headerWrapper.querySelector('.search-container') : null;
-        if (searchContainer && searchContainer.style.display !== 'none' && searchContainer.contains(e.target)) {
-          closeSearchBox();
-        }
-      }
-    });
-  }
-  
-  // hamburger for mobile
-  const hamburger = document.createElement('div');
-  hamburger.classList.add('nav-hamburger');
-  hamburger.innerHTML = `<button type="button" aria-controls="nav" aria-label="Open navigation">
-      <span class="nav-hamburger-icon"></span>
-    </button>`;
-  hamburger.addEventListener('click', () => toggleMenu(nav, navSections));
-  nav.prepend(hamburger);
-  nav.setAttribute('aria-expanded', 'false');
-  // prevent mobile nav behavior on window resize
-  toggleMenu(nav, navSections, isDesktop.matches);
-  isDesktop.addEventListener('change', () => toggleMenu(nav, navSections, isDesktop.matches));
+    if (!e.target.closest('.nav-item')) closeAllMenus(bar);
+  });
 
-  const navWrapper = document.createElement('div');
-  navWrapper.className = 'nav-wrapper';
-  navWrapper.append(nav);
-  block.append(navWrapper);
-  settingAltTextForSearchIcon();
-  //fetchingPlaceholdersData();
-  addLogoLink(langCode);
-    // Ensure search icon mask uses correct base path in UE/author/local
-    try {
-      const iconEl = document.querySelector('header .search.search-icon .icon');
-      if (iconEl && window.hlx && window.hlx.codeBasePath) {
-        const iconUrl = `${window.hlx.codeBasePath}/icons/search.svg`;
-        iconEl.style.webkitMask = `url(${iconUrl}) no-repeat center / contain`;
-        iconEl.style.mask = `url(${iconUrl}) no-repeat center / contain`;
-      }
-    } catch (e) {
-      // eslint-disable-next-line no-console
-      console.debug('search icon mask init skipped', e);
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const openTrigger = bar.querySelector('.nav-trigger[aria-expanded="true"]');
+    closeAllMenus(bar);
+    if (openTrigger) openTrigger.focus();
+    if (bar.classList.contains('is-search-open')) {
+      closeSearch(bar);
+      search.toggle.focus();
     }
+  });
+
+  // crossing the desktop breakpoint resets every open state
+  isDesktop.addEventListener('change', () => {
+    closeAllMenus(bar);
+    closeSearch(bar);
+    bar.setAttribute('aria-expanded', 'false');
+    hamburgerBtn.setAttribute('aria-label', 'Open navigation');
+  });
 }

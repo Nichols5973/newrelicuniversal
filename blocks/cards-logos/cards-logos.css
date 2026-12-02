@@ -1,0 +1,144 @@
+/* Cards Logos: auto-scrolling logo marquee with industry labels (source: p06 logo carousel) */
+
+/* the marquee bleeds to the viewport edges on mobile */
+main .section .cards-logos-wrapper {
+  padding-right: 0;
+  padding-left: 0;
+}
+
+.cards-logos {
+  overflow: hidden;
+  padding-top: 40px;
+}
+
+.cards-logos .cards-logos-track {
+  display: flex;
+  width: max-content;
+}
+
+.cards-logos.is-scrolling .cards-logos-track {
+  animation: cards-logos-marquee 37.555s linear infinite;
+  will-change: transform;
+}
+
+.cards-logos.is-scrolling:hover .cards-logos-track {
+  animation-play-state: paused;
+  cursor: grab;
+}
+
+.cards-logos .cards-logos-list {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cards-logos .cards-logos-item {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-width: 50vw;
+  height: 192px;
+  overflow: hidden;
+  border-right: 1px dashed rgb(229 228 216 / 12%);
+  border-left: 1px dashed rgb(229 228 216 / 12%);
+  background-color: var(--nr-midnight);
+}
+
+.cards-logos .cards-logos-logo {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  border-top: 1px dashed rgb(229 228 216 / 12%);
+  border-bottom: 1px dashed rgb(229 228 216 / 12%);
+}
+
+.cards-logos .cards-logos-logo p {
+  width: 100%;
+  max-width: 140px;
+  margin: 0;
+}
+
+.cards-logos .cards-logos-logo picture {
+  display: block;
+}
+
+.cards-logos .cards-logos-logo img {
+  display: block;
+  width: 100%;
+  max-width: 140px;
+  height: auto;
+  filter: brightness(0) invert(1);
+  transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cards-logos .cards-logos-item:hover .cards-logos-logo img {
+  transform: scale(1.05);
+}
+
+.cards-logos .cards-logos-label {
+  padding: 20px;
+  color: rgb(229 228 216 / 48%);
+  font-family: var(--nr-font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 18px;
+  letter-spacing: 1px;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.cards-logos .cards-logos-label p {
+  margin: 0;
+}
+
+@keyframes cards-logos-marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (width >= 900px) {
+  .cards-logos {
+    padding-top: 0;
+  }
+
+  .cards-logos .cards-logos-item {
+    width: 256px;
+    min-width: 0;
+    height: 296px;
+  }
+
+  .cards-logos .cards-logos-logo {
+    border-top: 0;
+  }
+
+  .cards-logos .cards-logos-label {
+    font-size: 13px;
+    line-height: 18.005px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cards-logos {
+    overflow-x: auto;
+  }
+
+  .cards-logos.is-scrolling .cards-logos-track {
+    animation: none;
+  }
+
+  .cards-logos .cards-logos-list[aria-hidden='true'] {
+    display: none;
+  }
+}

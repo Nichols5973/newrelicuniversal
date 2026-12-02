@@ -1,0 +1,22 @@
+{
+  "variantName": "cards-logos",
+  "baseBlock": "cards",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "summary": "Auto-scrolling logo marquee, each logo with a monospace industry label, divider lines",
+    "purpose": "Auto-scrolling marquee of customer logos, each with a short uppercase label"
+  },
+  "contentPattern": {
+    "rows": "one row per card",
+    "cells": [
+      "Logo image",
+      "Industry label"
+    ],
+    "structure": "cell 1: Logo image; cell 2: Industry label"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "sourceUrl": "https://newrelic.com/",
+  "usage": "Auto-scrolling marquee of customer logos, each with a short uppercase label.",
+  "reuseGuidance": "Use for logo walls or trust bars. For text-only scrolling items use cards-ticker."
+}
