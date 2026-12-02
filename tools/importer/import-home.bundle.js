@@ -299,6 +299,46 @@ var CustomImportScript = (() => {
       }
       cells.push([imageFrag, textFrag]);
     });
+    if (!tiles.length) {
+      Array.from(element.querySelectorAll(".p33-navigation-links")).forEach((tile) => {
+        const img = tile.querySelector(".p33-navigation-links__icon img");
+        const title = tile.querySelector(".p33-navigation-links__title");
+        const links = Array.from(tile.querySelectorAll(".p33-navigation-links__list a[href]"));
+        const imageFrag = document2.createDocumentFragment();
+        if (img) {
+          const s = img.getAttribute("src") || "";
+          if (/\.svg$/i.test(s)) img.setAttribute("src", `${s}?format=svg`);
+          imageFrag.appendChild(document2.createComment(" field:image "));
+          imageFrag.appendChild(img);
+        }
+        const textFrag = document2.createDocumentFragment();
+        const parts = [];
+        if (title && clean(title.textContent)) {
+          const p = document2.createElement("p");
+          const strong = document2.createElement("strong");
+          strong.textContent = clean(title.textContent);
+          p.appendChild(strong);
+          parts.push(p);
+        }
+        const ul = document2.createElement("ul");
+        links.forEach((a) => {
+          const t = clean(a.textContent);
+          if (!t) return;
+          const li = document2.createElement("li");
+          const na = document2.createElement("a");
+          na.setAttribute("href", a.getAttribute("href"));
+          na.textContent = t;
+          li.appendChild(na);
+          ul.appendChild(li);
+        });
+        if (ul.children.length) parts.push(ul);
+        if (parts.length) {
+          textFrag.appendChild(document2.createComment(" field:text "));
+          parts.forEach((n) => textFrag.appendChild(n));
+        }
+        cells.push([imageFrag, textFrag]);
+      });
+    }
     const block = WebImporter.Blocks.createBlock(document2, { name: "cards-icon", cells });
     element.replaceWith(block);
   }
@@ -327,8 +367,19 @@ var CustomImportScript = (() => {
         typeFrag.appendChild(document2.createTextNode(clean(badge.textContent)));
       }
       const textFrag = document2.createDocumentFragment();
-      const titleText = title ? clean(title.textContent) : "";
-      const descText = desc ? clean(desc.textContent) : "";
+      let titleText = title ? clean(title.textContent) : "";
+      let descText = desc ? clean(desc.textContent) : "";
+      let extraParas = [];
+      let ctaText = "";
+      if (!titleText && desc) {
+        const paras = Array.from(desc.querySelectorAll("p")).map((p) => clean(p.textContent)).filter(Boolean);
+        if (paras.length) {
+          [titleText, ...extraParas] = paras;
+          descText = "";
+        }
+        const cta = desc.nextElementSibling;
+        if (cta && !cta.classList.contains("pill")) ctaText = clean(cta.textContent);
+      }
       if (titleText || descText) {
         textFrag.appendChild(document2.createComment(" field:text "));
         if (titleText) {
@@ -346,6 +397,23 @@ var CustomImportScript = (() => {
         if (descText) {
           const p = document2.createElement("p");
           p.textContent = descText;
+          textFrag.appendChild(p);
+        }
+        extraParas.forEach((t) => {
+          const p = document2.createElement("p");
+          p.textContent = t;
+          textFrag.appendChild(p);
+        });
+        if (ctaText) {
+          const p = document2.createElement("p");
+          if (href) {
+            const a = document2.createElement("a");
+            a.setAttribute("href", href);
+            a.textContent = ctaText;
+            p.appendChild(a);
+          } else {
+            p.textContent = ctaText;
+          }
           textFrag.appendChild(p);
         }
       }
@@ -490,13 +558,34 @@ var CustomImportScript = (() => {
         h1.innerHTML = h2.innerHTML;
         h2.replaceWith(h1);
       });
+      const headingLevel = (p) => {
+        const parts = [...p.childNodes].filter((n) => n.nodeType === 1 || n.textContent.trim());
+        if (!parts.length) return null;
+        if (parts.every((n) => n.nodeName === "BR" || n.nodeName === "SPAN" && n.classList.contains("text-sub-large"))) return "h2";
+        if (parts.every((n) => n.nodeName === "BR" || n.nodeName === "SPAN" && n.classList.contains("text-hero-large"))) return "h1";
+        return null;
+      };
       element.querySelectorAll(".p02-text__description p").forEach((p) => {
-        const span = p.querySelector(":scope > span.text-sub-large");
-        if (span && p.textContent.trim() === span.textContent.trim() && !p.closest("h1, h2, h3")) {
-          const h2 = doc.createElement("h2");
-          h2.textContent = span.textContent.trim();
-          p.replaceWith(h2);
-        }
+        if (p.closest("h1, h2, h3")) return;
+        let level = headingLevel(p);
+        if (!level) return;
+        if (level === "h1" && element.querySelector("h1")) level = "h2";
+        const heading = doc.createElement(level);
+        [...p.childNodes].forEach((n) => {
+          if (n.nodeName === "BR") {
+            heading.append(doc.createElement("br"));
+          } else if (n.nodeName === "SPAN") {
+            const text = doc.createTextNode(n.textContent.trim());
+            if (n.classList.contains("text-nr-green")) {
+              const em = doc.createElement("em");
+              em.append(text);
+              heading.append(em);
+            } else {
+              heading.append(text);
+            }
+          }
+        });
+        p.replaceWith(heading);
       });
     }
     if (hookName === "afterTransform") {

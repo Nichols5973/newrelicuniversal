@@ -218,6 +218,160 @@
           "defaultContent": []
         }
       ]
+    },
+    {
+      "name": "platform",
+      "urls": [
+        "https://newrelic.com/platform"
+      ],
+      "representativeUrl": "https://newrelic.com/platform",
+      "description": "New Relic platform overview page",
+      "blocks": [
+        {
+          "name": "video-poster",
+          "instances": [
+            ".p04-video"
+          ]
+        },
+        {
+          "name": "accordion-media",
+          "instances": [
+            ".js-r22-accordion-carousel"
+          ]
+        },
+        {
+          "name": "cards-icon",
+          "instances": [
+            "#main-content > article > div.section-wrapper .row--columns-6"
+          ]
+        },
+        {
+          "name": "cards-resource",
+          "instances": [
+            "#main-content > article > .r01-layout .view-content"
+          ]
+        },
+        {
+          "name": "hero-display",
+          "instances": [
+            "#main-content > article > .r01-layout.section--bg-image"
+          ]
+        },
+        {
+          "name": "cards-ticker",
+          "instances": [
+            ".p29-text-carousel"
+          ]
+        }
+      ],
+      "urlPattern": "/platform",
+      "sections": [
+        {
+          "id": "s1",
+          "name": "Hero intro with platform video",
+          "selector": [
+            "#main-content > article > div.view--hero_with_cta",
+            "#main-content > article > div:nth-child(1)"
+          ],
+          "style": null,
+          "blocks": [
+            "video-poster"
+          ],
+          "defaultContent": [
+            ".view--hero_with_cta .p02-text__eyebrow",
+            ".view--hero_with_cta .p02-text__description",
+            ".view--hero_with_cta .p02-text__cta-wrapper"
+          ]
+        },
+        {
+          "id": "s2",
+          "name": "Grounded intelligence",
+          "selector": [
+            "#main-content > article > div.view--section_header:nth-child(4)"
+          ],
+          "style": "dark",
+          "blocks": [
+            "accordion-media"
+          ],
+          "defaultContent": [
+            ".p02-text__eyebrow",
+            ".p02-text__description"
+          ]
+        },
+        {
+          "id": "s3",
+          "name": "One unified data layer",
+          "selector": [
+            "#main-content > article > div.view--section_header:nth-child(6)"
+          ],
+          "style": "dark",
+          "blocks": [
+            "accordion-media"
+          ],
+          "defaultContent": [
+            ".p02-text__eyebrow",
+            ".p02-text__description"
+          ]
+        },
+        {
+          "id": "s4",
+          "name": "Complete observability",
+          "selector": [
+            "#main-content > article > div.section-wrapper.bg-nr-black",
+            "#main-content > article > div:nth-child(8)"
+          ],
+          "style": "dark",
+          "blocks": [
+            "cards-icon"
+          ],
+          "defaultContent": [
+            ".p02-text__eyebrow",
+            ".p02-text__description"
+          ]
+        },
+        {
+          "id": "s5",
+          "name": "Enterprise customers case studies",
+          "selector": [
+            "#main-content > article > div.r01-layout:has(#built-for-teams-that-ship-at-scale)",
+            "#main-content > article > div:nth-child(9)"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-resource"
+          ],
+          "defaultContent": [
+            ".p02-text__eyebrow",
+            ".p02-text__headline"
+          ]
+        },
+        {
+          "id": "s6",
+          "name": "Free signup CTA",
+          "selector": [
+            "#main-content > article > div.r01-layout.section--bg-image",
+            "#main-content > article > div:nth-child(11)"
+          ],
+          "style": null,
+          "blocks": [
+            "hero-display"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "s7",
+          "name": "Capabilities ticker",
+          "selector": [
+            "#main-content > article > div.r01-layout:has(.p29-text-carousel)",
+            "#main-content > article > div:nth-child(12)"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-ticker"
+          ],
+          "defaultContent": []
+        }
+      ]
     }
   ],
   "metadata": {

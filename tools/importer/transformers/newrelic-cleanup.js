@@ -54,14 +54,37 @@ export default function transform(hookName, element, payload) {
       h2.replaceWith(h1);
     });
 
-    // A description paragraph that only holds large sub-heading text is a section heading.
+    // A description paragraph made only of large display text is a heading: hero-large text
+    // is the page title (h1, once per page), sub-large text a section heading (h2).
+    // Line breaks are kept; a green-highlighted line becomes <em> so it stays authorable.
+    const headingLevel = (p) => {
+      const parts = [...p.childNodes].filter((n) => n.nodeType === 1 || n.textContent.trim());
+      if (!parts.length) return null;
+      if (parts.every((n) => n.nodeName === 'BR' || (n.nodeName === 'SPAN' && n.classList.contains('text-sub-large')))) return 'h2';
+      if (parts.every((n) => n.nodeName === 'BR' || (n.nodeName === 'SPAN' && n.classList.contains('text-hero-large')))) return 'h1';
+      return null;
+    };
     element.querySelectorAll('.p02-text__description p').forEach((p) => {
-      const span = p.querySelector(':scope > span.text-sub-large');
-      if (span && p.textContent.trim() === span.textContent.trim() && !p.closest('h1, h2, h3')) {
-        const h2 = doc.createElement('h2');
-        h2.textContent = span.textContent.trim();
-        p.replaceWith(h2);
-      }
+      if (p.closest('h1, h2, h3')) return;
+      let level = headingLevel(p);
+      if (!level) return;
+      if (level === 'h1' && element.querySelector('h1')) level = 'h2';
+      const heading = doc.createElement(level);
+      [...p.childNodes].forEach((n) => {
+        if (n.nodeName === 'BR') {
+          heading.append(doc.createElement('br'));
+        } else if (n.nodeName === 'SPAN') {
+          const text = doc.createTextNode(n.textContent.trim());
+          if (n.classList.contains('text-nr-green')) {
+            const em = doc.createElement('em');
+            em.append(text);
+            heading.append(em);
+          } else {
+            heading.append(text);
+          }
+        }
+      });
+      p.replaceWith(heading);
     });
   }
 

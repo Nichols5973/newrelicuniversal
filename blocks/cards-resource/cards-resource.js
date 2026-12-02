@@ -42,6 +42,19 @@ export default function decorate(block) {
     const type = li.querySelector('.cards-resource-card-type');
     if (image && type && !type.classList.contains('empty')) image.append(type);
 
+    // case-study cards: metric title, description, trailing "View Case Study" text link
+    const body = li.querySelector('.cards-resource-card-body');
+    const paras = body ? [...body.querySelectorAll('p')] : [];
+    const last = paras[paras.length - 1];
+    const ctaLink = last?.querySelector('a[href]');
+    if (paras.length > 1 && ctaLink && last.textContent.trim() === ctaLink.textContent.trim()) {
+      li.classList.add('cards-resource-case');
+      last.classList.add('cards-resource-card-cta');
+      last.classList.remove('button-container');
+      ctaLink.classList.remove('button', 'primary', 'secondary');
+      ctaLink.classList.add('cards-resource-card-cta-link');
+    }
+
     // make the whole card clickable via the first body link
     const link = li.querySelector('.cards-resource-card-body a[href]');
     if (link) {
@@ -61,6 +74,11 @@ export default function decorate(block) {
     moveInstrumentation(img, optimized.querySelector('img'));
     img.closest('picture').replaceWith(optimized);
   });
+
+  const cards = ul.querySelectorAll('.cards-resource-card');
+  if (cards.length && ul.querySelectorAll('.cards-resource-case').length === cards.length) {
+    block.classList.add('cards-resource-case-study');
+  }
 
   block.textContent = '';
   block.append(ul);

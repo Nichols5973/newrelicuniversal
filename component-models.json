@@ -267,6 +267,47 @@
     ]
   },
   {
+    "id": "accordion-media-item",
+    "fields": [
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "title",
+        "label": "Title",
+        "value": ""
+      },
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "image",
+        "label": "Image",
+        "multi": false
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "imageAlt",
+        "label": "Image Alt Text",
+        "value": ""
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "video",
+        "label": "Video URL",
+        "value": "",
+        "description": "Wistia URL (https://fast.wistia.net/embed/iframe/<id>) or video file URL; replaces the image when set"
+      },
+      {
+        "component": "richtext",
+        "name": "text",
+        "value": "",
+        "label": "Text",
+        "valueType": "string"
+      }
+    ]
+  },
+  {
     "id": "accordion-item",
     "fields": [
       {
@@ -7287,6 +7328,34 @@
         "label": "Background Color",
         "description": "Optional CSS color (hex, rgb, or var). When set, the title appears in a colored band. Examples: #0a66c2, rgb(10,102,194), var(--main-accent-color)",
         "value": ""
+      }
+    ]
+  },
+  {
+    "id": "video-poster",
+    "fields": [
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "image",
+        "label": "Poster Image",
+        "multi": false
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "imageAlt",
+        "label": "Poster Alt Text",
+        "value": ""
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "video",
+        "label": "Video URL",
+        "value": "",
+        "required": true,
+        "description": "Wistia URL (https://fast.wistia.net/embed/iframe/<id>) or video file URL"
       }
     ]
   },

@@ -17,6 +17,14 @@
   "options": [],
   "memberVariantIds": [],
   "sourceUrl": "https://newrelic.com/",
-  "usage": "Single-line auto-scrolling ticker of short capability statements, each with a tiny icon.",
+  "usage": {
+    "description": "Single-line auto-scrolling ticker of short capability statements, each with a tiny icon.",
+    "pagesUsing": [
+      "/",
+      "/platform"
+    ],
+    "reuseCount": 1,
+    "lastUsed": "2026-12-02"
+  },
   "reuseGuidance": "Use for short one-line statements in a moving band. For logos use cards-logos."
 }

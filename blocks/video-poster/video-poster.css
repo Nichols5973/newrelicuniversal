@@ -1,0 +1,99 @@
+/* source .p04-video: 16:9 poster, 8px radius, bleeds 16px into the gutter on mobile */
+main > .section > .video-poster-wrapper {
+  padding: 0 calc(var(--nr-gutter) - 16px);
+}
+
+/* source section bottom padding is 80px on mobile (global gives 48px) */
+main > .section > .video-poster-wrapper:last-child {
+  margin-bottom: 32px;
+}
+
+.video-poster {
+  width: 100%;
+  color: var(--nr-midnight);
+}
+
+.video-poster .video-poster-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 8px;
+  background-color: var(--nr-black);
+}
+
+.video-poster .video-poster-image,
+.video-poster .video-poster-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.video-poster .video-poster-image img {
+  object-fit: cover;
+}
+
+/* no global image shine on the poster */
+.video-poster .video-poster-image::before {
+  content: none;
+}
+
+.video-poster .video-poster-play {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--nr-midnight);
+  cursor: pointer;
+}
+
+.video-poster .video-poster-play svg {
+  display: block;
+  width: 80px;
+  height: 80px;
+  border-radius: 9999px;
+  transition: filter 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.video-poster .video-poster-play:hover svg,
+.video-poster .video-poster-play:focus-visible svg {
+  filter: invert(1);
+}
+
+.video-poster .video-poster-play:focus-visible {
+  outline: 2px solid var(--nr-green, #1ce783);
+  outline-offset: -4px;
+}
+
+.video-poster .video-poster-player {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background-color: var(--nr-black);
+}
+
+.video-poster .video-poster-frame.is-playing .video-poster-image {
+  visibility: hidden;
+}
+
+@media (width >= 900px) {
+  main > .section > .video-poster-wrapper {
+    padding: 0 var(--nr-gutter);
+  }
+
+  main > .section > .video-poster-wrapper:last-child {
+    margin-bottom: 0;
+  }
+}

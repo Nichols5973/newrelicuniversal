@@ -36,8 +36,22 @@ export default function parse(element, { document }) {
     }
 
     const textFrag = document.createDocumentFragment();
-    const titleText = title ? clean(title.textContent) : '';
-    const descText = desc ? clean(desc.textContent) : '';
+    let titleText = title ? clean(title.textContent) : '';
+    let descText = desc ? clean(desc.textContent) : '';
+    // Platform case-study cards (https://newrelic.com/platform): the title div is empty; the stat
+    // headline is the first description paragraph, the rest is the description, and a
+    // "View Case Study" CTA follows. Only applies when the title is empty (home cards all have one).
+    let extraParas = [];
+    let ctaText = '';
+    if (!titleText && desc) {
+      const paras = Array.from(desc.querySelectorAll('p')).map((p) => clean(p.textContent)).filter(Boolean);
+      if (paras.length) {
+        [titleText, ...extraParas] = paras;
+        descText = '';
+      }
+      const cta = desc.nextElementSibling;
+      if (cta && !cta.classList.contains('pill')) ctaText = clean(cta.textContent);
+    }
     if (titleText || descText) {
       textFrag.appendChild(document.createComment(' field:text '));
       if (titleText) {
@@ -55,6 +69,23 @@ export default function parse(element, { document }) {
       if (descText) {
         const p = document.createElement('p');
         p.textContent = descText;
+        textFrag.appendChild(p);
+      }
+      extraParas.forEach((t) => {
+        const p = document.createElement('p');
+        p.textContent = t;
+        textFrag.appendChild(p);
+      });
+      if (ctaText) {
+        const p = document.createElement('p');
+        if (href) {
+          const a = document.createElement('a');
+          a.setAttribute('href', href);
+          a.textContent = ctaText;
+          p.appendChild(a);
+        } else {
+          p.textContent = ctaText;
+        }
         textFrag.appendChild(p);
       }
     }

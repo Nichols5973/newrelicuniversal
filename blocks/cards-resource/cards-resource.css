@@ -163,6 +163,66 @@ main .section .cards-resource-wrapper {
   transform: scaleX(-1);
 }
 
+/* case-study cards (source: newrelic.com/platform "Built for teams that ship at scale"):
+   metric title + description in the body, trailing "View Case Study" text link */
+.cards-resource .cards-resource-card.cards-resource-case {
+  height: auto;
+  min-height: 448px;
+}
+
+.cards-resource .cards-resource-case .cards-resource-card-body {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 32px;
+  font-size: 26px;
+  line-height: 28px;
+  letter-spacing: -1.5px;
+}
+
+.cards-resource .cards-resource-case .cards-resource-card-body p {
+  margin: 0 0 16px;
+}
+
+.cards-resource .cards-resource-case .cards-resource-card-body p:not(:has(a)) {
+  color: rgb(8 15 17 / 60%);
+}
+
+.cards-resource .cards-resource-case .cards-resource-card-body .cards-resource-card-cta {
+  display: block;
+  margin: auto 0 0;
+}
+
+.cards-resource .cards-resource-case .cards-resource-card-cta a:any-link {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--nr-midnight);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 25px;
+  letter-spacing: -0.5px;
+  text-decoration: none;
+  text-underline-offset: 4px;
+}
+
+.cards-resource .cards-resource-case .cards-resource-card-cta a::after {
+  content: '';
+  float: none;
+  flex: 0 0 12px;
+  width: 12px;
+  height: 12px;
+  margin: 0;
+  padding: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='%23080f11' fill-rule='evenodd' d='M4.04.5 9.455 5.915 4.04 11.331 2.625 9.916l4.001-4.001L2.625 1.915z'/%3E%3C/svg%3E") center / 12px no-repeat;
+}
+
+.cards-resource .cards-resource-case:hover .cards-resource-card-cta a:any-link {
+  text-decoration: underline;
+}
+
 /* "View all": trailing default-content link, placed on the arrow row */
 main .section.cards-resource-container > .cards-resource-wrapper + .default-content-wrapper:last-child {
   display: flex;
@@ -224,5 +284,51 @@ main .section.cards-resource-container > .cards-resource-wrapper + .default-cont
 
   .cards-resource .cards-resource-nav {
     padding-top: 64px;
+  }
+}
+
+@media (width >= 768px) {
+  .cards-resource .cards-resource-case .cards-resource-card-body {
+    font-size: 28px;
+    line-height: 30px;
+  }
+}
+
+@media (width >= 900px) {
+  .cards-resource .cards-resource-card.cards-resource-case {
+    height: 662px;
+  }
+
+  .cards-resource .cards-resource-case .cards-resource-card-body {
+    padding-right: 0;
+  }
+}
+
+@media (width >= 1280px) {
+  .cards-resource .cards-resource-case .cards-resource-card-body {
+    letter-spacing: -1.25px;
+  }
+
+  .cards-resource .cards-resource-case .cards-resource-card-cta a:any-link {
+    font-size: 16px;
+    line-height: 22px;
+  }
+
+  /* three case studies: the source drops the arrows on desktop */
+  .cards-resource.cards-resource-case-study .cards-resource-nav {
+    display: none;
+  }
+}
+
+@media (width >= 1440px) {
+  .cards-resource .cards-resource-case .cards-resource-card-body {
+    font-size: 32px;
+    line-height: 34px;
+    letter-spacing: -1.75px;
+  }
+
+  .cards-resource .cards-resource-case .cards-resource-card-cta a:any-link {
+    font-size: 18px;
+    line-height: 24px;
   }
 }

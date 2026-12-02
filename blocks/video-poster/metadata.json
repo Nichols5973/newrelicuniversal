@@ -1,0 +1,22 @@
+{
+  "variantName": "video-poster",
+  "baseBlock": "video",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "summary": "Full-width rounded poster image with a centered round play button; clicking plays the video in place",
+    "purpose": "Feature video: a large poster image with a play button that swaps in a Wistia (or video file) player on click"
+  },
+  "contentPattern": {
+    "rows": "one row per field",
+    "cells": [
+      "Poster image",
+      "Video URL (Wistia https://fast.wistia.net/embed/iframe/<id> or a video file)"
+    ],
+    "structure": "row 1: Poster image; row 2: Video URL. Both may also be authored in a single cell."
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "sourceUrl": "https://newrelic.com/platform",
+  "usage": "Feature video with a poster: shows a large rounded poster image and a centered play button; the video loads and plays in place only when clicked.",
+  "reuseGuidance": "Use for a single click-to-play feature video with a poster image. For a plain embedded video use video; for media that swaps with a list of items use accordion-media or tabs-product."
+}

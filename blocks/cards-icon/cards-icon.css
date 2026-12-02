@@ -91,3 +91,194 @@
     margin-bottom: 66px;
   }
 }
+
+/* links look (/platform "Complete observability"): title + icon header over a divided link list.
+   Applied by cards-icon.js when a card's text cell contains a <ul>. */
+main .cards-icon-wrapper:has(.cards-icon-links) {
+  max-width: none;
+  padding: 0;
+}
+
+.cards-icon.cards-icon-links .cards-icon-list {
+  border-right: 1px solid rgb(229 228 216 / 12%);
+  border-bottom: 1px solid rgb(229 228 216 / 12%);
+}
+
+.cards-icon.cards-icon-links .cards-icon-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0;
+  padding: 20px;
+  border-top: 1px solid rgb(229 228 216 / 12%);
+  border-right: 0;
+  border-left: 1px solid rgb(229 228 216 / 12%);
+  color: var(--nr-cream);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 25px;
+  letter-spacing: -0.5px;
+  overflow: visible;
+}
+
+/* icon: 24px glyph in a 56px charcoal box, top right of the card (desktop only) */
+.cards-icon.cards-icon-links .cards-icon-card-icon {
+  display: none;
+  position: absolute;
+  top: 56px;
+  right: 56px;
+  margin: 0;
+  padding: 16px;
+}
+
+.cards-icon.cards-icon-links .cards-icon-card-icon.empty {
+  display: none;
+}
+
+.cards-icon.cards-icon-links .cards-icon-card-icon img,
+.cards-icon.cards-icon-links .cards-icon-card-icon .icon {
+  width: 24px;
+  height: 24px;
+}
+
+.cards-icon.cards-icon-links .cards-icon-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0;
+  color: inherit;
+}
+
+/* title: toggles the list on mobile */
+.cards-icon.cards-icon-links .cards-icon-card-title {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 28px;
+  padding-right: 36px;
+  color: rgb(229 228 216 / 40%);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 28px;
+  letter-spacing: -1.5px;
+  cursor: pointer;
+}
+
+.cards-icon.cards-icon-links .cards-icon-card-title strong {
+  color: inherit;
+  font-weight: inherit;
+}
+
+.cards-icon.cards-icon-links .cards-icon-card-title::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 24px;
+  height: 24px;
+  transform: translateY(-50%) rotate(180deg);
+  background-color: rgb(229 228 216 / 40%);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M4 18.83l8-8 8 8L22.83 16 12 5.17 1.17 16z'/%3E%3C/svg%3E") center / 24px no-repeat;
+}
+
+.cards-icon.cards-icon-links .cards-icon-card.is-open .cards-icon-card-title {
+  color: var(--nr-sand);
+}
+
+.cards-icon.cards-icon-links .cards-icon-card.is-open .cards-icon-card-title::after {
+  transform: translateY(-50%);
+  background-color: var(--nr-green);
+}
+
+.cards-icon.cards-icon-links .cards-icon-card-links-list {
+  display: none;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cards-icon.cards-icon-links .cards-icon-card.is-open .cards-icon-card-links-list {
+  display: flex;
+  margin-top: 20px;
+}
+
+.cards-icon.cards-icon-links .cards-icon-card-links-list li {
+  position: relative;
+  border-bottom: 1px solid rgb(229 228 216 / 12%);
+}
+
+.cards-icon.cards-icon-links .cards-icon-card-links-list li:last-child {
+  border-bottom: 0;
+}
+
+main .cards-icon.cards-icon-links .cards-icon-card-links-list a:any-link {
+  display: block;
+  padding: 20px 0;
+  color: var(--nr-cream);
+  font-family: var(--nr-font-body);
+  font-size: inherit;
+  font-weight: 500;
+  line-height: inherit;
+  letter-spacing: -0.5px;
+  text-decoration: none;
+}
+
+/* hover arrow at the right of each link */
+main .cards-icon.cards-icon-links .cards-icon-card-links-list a:any-link::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 12px;
+  height: 12px;
+  transform: translateY(-50%);
+  background-color: currentcolor;
+  opacity: 0;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill-rule='evenodd' d='M4.04.5l5.415 5.415-5.415 5.416-1.415-1.415 4.001-4.001-4-4z'/%3E%3C/svg%3E") center / 12px no-repeat;
+  transition: opacity 0.2s;
+}
+
+main .cards-icon.cards-icon-links .cards-icon-card-links-list a:hover::after,
+main .cards-icon.cards-icon-links .cards-icon-card-links-list a:focus-visible::after {
+  opacity: 0.75;
+}
+
+@media (width >= 900px) {
+  .cards-icon.cards-icon-links .cards-icon-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-flow: row;
+  }
+
+  .cards-icon.cards-icon-links .cards-icon-card {
+    box-sizing: border-box;
+    min-height: 544px;
+    padding: 56px 56px 48px;
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  .cards-icon.cards-icon-links .cards-icon-card-icon:not(.empty) {
+    display: block;
+  }
+
+  .cards-icon.cards-icon-links .cards-icon-card-title {
+    min-height: 56px;
+    padding-right: 76px;
+    font-size: 32px;
+    line-height: 34px;
+    color: var(--nr-sand);
+    letter-spacing: -1.75px;
+    cursor: auto;
+  }
+
+  .cards-icon.cards-icon-links .cards-icon-card-title::after {
+    content: none;
+  }
+
+  .cards-icon.cards-icon-links .cards-icon-card.cards-icon-card-links .cards-icon-card-links-list {
+    display: flex;
+    margin-top: 0;
+  }
+}

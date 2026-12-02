@@ -46,7 +46,9 @@
       "hero-display",
       "dynamic-media-image",
       "dynamic-media-video",
-      "fragment-list"
+      "fragment-list",
+      "video-poster",
+      "accordion-media"
     ]
   },
   {
@@ -121,6 +123,12 @@
     "id": "accordion",
     "components": [
       "accordion-item"
+    ]
+  },
+  {
+    "id": "accordion-media",
+    "components": [
+      "accordion-media-item"
     ]
   },
   {

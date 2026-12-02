@@ -1433,7 +1433,7 @@ main > .section.dark.split p.button-container {
 }
 
 /* eyebrow: short uppercase label with a coloured pixel, before a heading or a block */
-main .default-content-wrapper > p:first-child:has(+ h2),
+main .default-content-wrapper > p:first-child:has(+ h1, + h2),
 main > .section.cards-resource-container > .default-content-wrapper:first-child > p:only-child {
   font-family: var(--nr-font-heading);
   font-size: var(--nr-eyebrow-size);
@@ -1444,7 +1444,7 @@ main > .section.cards-resource-container > .default-content-wrapper:first-child 
   margin-bottom: 32px;
 }
 
-main .default-content-wrapper > p:first-child:has(+ h2)::before,
+main .default-content-wrapper > p:first-child:has(+ h1, + h2)::before,
 main > .section.cards-resource-container > .default-content-wrapper:first-child > p:only-child::before {
   content: '';
   display: inline-block;
@@ -1458,7 +1458,8 @@ main > .section.dark:has(+ .tabs-image-toggle-container) .default-content-wrappe
   background-color: var(--nr-sea);
 }
 
-main > .section.cards-resource-container > .default-content-wrapper:first-child > p:only-child::before {
+main > .section.cards-resource-container > .default-content-wrapper:first-child > p:only-child::before,
+main > .section.cards-resource-container > .default-content-wrapper:first-child > p:first-child:has(+ h2)::before {
   background-color: var(--nr-ember);
 }
 
@@ -1548,4 +1549,132 @@ main > .section.cards-ticker-container {
   main a.button:any-link {
     font-size: 20px;
   }
+}
+
+/* highlighted first line of a heading (authored as emphasis) */
+main h1 em,
+main h2 em {
+  font-style: normal;
+}
+
+main > .section.dark h1 em,
+main > .section.dark h2 em {
+  color: var(--nr-green);
+}
+
+/* page intro without a hero block (e.g. /platform): eyebrow + h1, then lead text and stacked CTAs */
+main > .section:first-child:not(.split) {
+  padding-top: calc(var(--nav-height) + 64px);
+}
+
+main > .section:first-child:not(.split) > .default-content-wrapper:has(> h1) {
+  margin-bottom: 48px;
+}
+
+main > .section:first-child:not(.split) > .default-content-wrapper:has(> h1) > h1 + p {
+  font-size: var(--nr-lead-size);
+  font-weight: 600;
+  line-height: var(--nr-lead-line-height);
+  letter-spacing: var(--nr-lead-tracking);
+}
+
+main > .section:first-child:not(.split) > .default-content-wrapper:has(> h1) > p.button-container {
+  margin-top: 16px;
+}
+
+main > .section:first-child:not(.split) > .default-content-wrapper:has(> h1) > h1 + p + p.button-container {
+  margin-top: 32px;
+}
+
+/* section intro before a block: eyebrow + heading, then a short paragraph */
+main > .section.dark > .default-content-wrapper:first-child:has(> h2):not(:only-child, :has(> p.button-container)) {
+  margin-bottom: 48px;
+}
+
+main > .section.dark > .default-content-wrapper:first-child:has(> h2):not(:only-child, :has(> p.button-container)) > h2 + p {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: -1px;
+}
+
+main > .section.dark:has(> .accordion-media-wrapper) {
+  padding-bottom: 64px;
+}
+
+@media (width >= 900px) {
+  main > .section:first-child:not(.split) {
+    padding-top: 196px;
+  }
+
+  main > .section:first-child:not(.split) > .default-content-wrapper:has(> h1) {
+    display: grid;
+    grid-template-columns: minmax(0, 909fr) minmax(0, 443fr);
+    grid-template-rows: auto auto auto auto 1fr;
+    column-gap: 24px;
+    margin-bottom: 64px;
+  }
+
+  main > .section:first-child:not(.split) > .default-content-wrapper:has(> h1) > * {
+    grid-column: 1;
+  }
+
+  main > .section:first-child:not(.split) > .default-content-wrapper:has(> h1) > h1 {
+    grid-row: 2 / 6;
+    margin-bottom: 0;
+  }
+
+  main > .section:first-child:not(.split) > .default-content-wrapper:has(> h1) > h1 ~ * {
+    grid-column: 2;
+    align-self: start;
+  }
+
+  main > .section:first-child:not(.split) > .default-content-wrapper:has(> h1) > h1 + * {
+    grid-row: 2;
+  }
+
+  main > .section:first-child:not(.split) > .default-content-wrapper:has(> h1) > h1 + * + * {
+    grid-row: 3;
+  }
+
+  main > .section:first-child:not(.split) > .default-content-wrapper:has(> h1) > h1 + * + * + * {
+    grid-row: 4;
+  }
+
+  main > .section:first-child:not(.split) > .default-content-wrapper:has(> h1) > h1 + p {
+    margin-top: 8px;
+  }
+
+  main > .section:first-child:not(.split) > .default-content-wrapper:has(> h1) > p.button-container {
+    display: flex;
+    margin-right: 0;
+  }
+
+  main > .section:first-child:not(.split) > .default-content-wrapper:has(> h1) > p.button-container a.button:any-link {
+    width: 100%;
+  }
+
+  main > .section.dark > .default-content-wrapper:first-child:has(> h2):not(:only-child, :has(> p.button-container)) {
+    display: grid;
+    grid-template-columns: minmax(0, 909fr) minmax(0, 443fr);
+    column-gap: 24px;
+    margin-bottom: 96px;
+  }
+
+  main > .section.dark > .default-content-wrapper:first-child:has(> h2):not(:only-child, :has(> p.button-container)) > * {
+    grid-column: 1;
+  }
+
+  main > .section.dark > .default-content-wrapper:first-child:has(> h2):not(:only-child, :has(> p.button-container)) > h2 ~ p {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: end;
+    margin-bottom: 20px;
+    font-size: 21px;
+  }
+}
+
+/* a block section that also holds an intro keeps the normal top spacing */
+main > .section.cards-icon-container:has(> .default-content-wrapper:first-child) {
+  padding-top: var(--nr-section-padding);
 }

@@ -19,6 +19,14 @@
   "options": [],
   "memberVariantIds": [],
   "sourceUrl": "https://newrelic.com/",
-  "usage": "Horizontally scrolling resource cards with image, type badge, linked title and category tag, plus arrow controls.",
+  "usage": {
+    "description": "Horizontally scrolling resource cards with image, type badge, linked title and category tag, plus arrow controls.",
+    "pagesUsing": [
+      "/",
+      "/platform"
+    ],
+    "reuseCount": 1,
+    "lastUsed": "2026-12-02"
+  },
   "reuseGuidance": "Use for lists of reports, ebooks, articles or case studies that link to detail pages."
 }

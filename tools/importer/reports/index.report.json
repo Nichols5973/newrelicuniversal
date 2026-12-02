@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://newrelic.com/",
   "path": "index",
-  "timestamp": "2026-12-01T22:59:53.511Z",
+  "timestamp": "2026-12-02T14:52:53.017Z",
   "title": "AI-powered Observability",
   "template": "home",
   "blocks": [
@@ -15,5 +15,5 @@
     "hero-display",
     "cards-ticker"
   ],
-  "importScript": "e8f950de47fb"
+  "importScript": "0389351f0e63"
 }

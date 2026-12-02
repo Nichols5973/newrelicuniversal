@@ -1,0 +1,254 @@
+/* Accordion Media: values from https://newrelic.com/platform (.js-r22-accordion-carousel) */
+.accordion-media {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  color: var(--nr-cream);
+  font-family: var(--nr-font-body);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 25px;
+  letter-spacing: -0.5px;
+}
+
+/* shared media panel (desktop only) */
+.accordion-media .accordion-media-stage {
+  display: none;
+}
+
+.accordion-media .accordion-media-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.3763 / 1;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.accordion-media .accordion-media-media.is-video {
+  background-color: var(--nr-black);
+}
+
+.accordion-media .accordion-media-media picture,
+.accordion-media .accordion-media-media img,
+.accordion-media .accordion-media-media iframe,
+.accordion-media .accordion-media-media video {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.accordion-media .accordion-media-media img {
+  object-fit: cover;
+}
+
+.accordion-media .accordion-media-media iframe,
+.accordion-media .accordion-media-media video {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  object-fit: cover;
+}
+
+.accordion-media .accordion-media-media p {
+  height: 100%;
+  margin: 0;
+}
+
+/* item list */
+.accordion-media .accordion-media-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.accordion-media .accordion-media-item + .accordion-media-item {
+  border-top: 1px solid rgb(229 228 216 / 12%);
+}
+
+.accordion-media .accordion-media-heading {
+  margin: 0;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+main .accordion-media .accordion-media-trigger {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 24px;
+  gap: 12px;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 28px 20px;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: rgb(229 228 216 / 40%);
+  font-family: var(--nr-font-body);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: -1px;
+  text-align: start;
+  text-overflow: clip;
+  white-space: normal;
+  cursor: pointer;
+}
+
+main .accordion-media .accordion-media-trigger:hover {
+  text-decoration: none;
+}
+
+main .accordion-media .accordion-media-trigger:focus-visible {
+  outline: 2px solid var(--nr-green);
+  outline-offset: -2px;
+}
+
+main .accordion-media .accordion-media-item.is-active .accordion-media-trigger {
+  padding-bottom: 0;
+  color: var(--nr-green);
+}
+
+main .accordion-media .accordion-media-item.is-active.no-media .accordion-media-trigger {
+  padding-bottom: 24px;
+}
+
+.accordion-media .accordion-media-icon {
+  display: flex;
+  width: 24px;
+  height: 24px;
+  transition: transform 0.3s ease;
+}
+
+.accordion-media .accordion-media-item.is-active .accordion-media-icon {
+  transform: rotate(180deg);
+}
+
+.accordion-media .accordion-media-panel {
+  padding: 0 20px 28px;
+  color: var(--nr-sand);
+}
+
+.accordion-media .accordion-media-panel[hidden] {
+  display: none;
+}
+
+.accordion-media .accordion-media-panel .accordion-media-media {
+  margin: 24px 0;
+}
+
+/* description + Learn More link */
+.accordion-media .accordion-media-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.accordion-media .accordion-media-body p {
+  margin: 0;
+}
+
+main .accordion-media .accordion-media-body p.button-container {
+  display: flex;
+  margin: 32px 0 0;
+}
+
+.accordion-media .accordion-media-body a:any-link {
+  color: inherit;
+}
+
+main .accordion-media .accordion-media-body a.button:any-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: auto;
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--nr-sand);
+  font-family: var(--nr-font-body);
+  font-size: inherit;
+  font-weight: 500;
+  line-height: inherit;
+  letter-spacing: -0.5px;
+  text-align: start;
+  text-decoration: none;
+  white-space: normal;
+}
+
+main .accordion-media .accordion-media-body a.button:any-link::after {
+  content: '';
+  display: block;
+  float: none;
+  width: 12px;
+  height: 12px;
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  background-color: currentcolor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill-rule='evenodd' d='M4.04.5l5.415 5.415-5.415 5.416-1.415-1.415 4.001-4.001L2.625 1.915z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+main .accordion-media .accordion-media-body a.button:hover,
+main .accordion-media .accordion-media-body a.button:focus-visible {
+  background: none;
+  color: var(--nr-sand);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (width >= 900px) {
+  .accordion-media {
+    grid-template-columns: minmax(0, 1fr) 480px;
+    padding: 0 calc(64px - var(--nr-gutter));
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  .accordion-media.no-media {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .accordion-media .accordion-media-stage {
+    display: block;
+    position: relative;
+    aspect-ratio: 1.3763 / 1;
+  }
+
+  .accordion-media .accordion-media-stage .accordion-media-media {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    aspect-ratio: auto;
+    border-radius: 20px 0 0 20px;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.15s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.15s;
+  }
+
+  .accordion-media .accordion-media-stage .accordion-media-media.is-active {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .accordion-media .accordion-media-list {
+    border-radius: 0 20px 20px 0;
+    background-color: var(--nr-charcoal);
+  }
+
+  .accordion-media.no-media .accordion-media-list {
+    border-radius: 20px;
+  }
+
+  main .accordion-media .accordion-media-trigger,
+  main .accordion-media .accordion-media-item.is-active .accordion-media-trigger {
+    padding: 28px 48px;
+    font-size: 21px;
+  }
+
+  .accordion-media .accordion-media-panel {
+    padding: 0 48px 28px;
+  }
+}

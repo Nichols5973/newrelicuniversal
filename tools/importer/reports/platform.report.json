@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://newrelic.com/platform",
+  "path": "platform",
+  "timestamp": "2026-12-02T14:52:38.524Z",
+  "title": "New Relic Observability Platform | New Relic",
+  "template": "platform",
+  "blocks": [
+    "video-poster",
+    "accordion-media",
+    "accordion-media",
+    "cards-icon",
+    "cards-resource",
+    "hero-display",
+    "cards-ticker"
+  ],
+  "importScript": "18d67b034b36"
+}

@@ -1,0 +1,24 @@
+{
+  "variantName": "accordion-media",
+  "baseBlock": "accordion",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "summary": "Vertical list of expandable items on the right; the open item is a highlighted card and its media fills a large panel on the left; items auto-advance",
+    "purpose": "Feature walkthrough: a list of capabilities where opening one shows its description, Learn More link and a large image or video"
+  },
+  "contentPattern": {
+    "rows": "one row per item",
+    "cells": [
+      "Title",
+      "Image (optional)",
+      "Video URL (Wistia https://fast.wistia.net/embed/iframe/<id> or a video file, optional; replaces the image)",
+      "Text: description and Learn More link"
+    ],
+    "structure": "cell 1: Title; cell 2: Image; cell 3: Video URL; cell 4: Text (description + Learn More link). Two-cell rows (title, content with the image or video link inside) also work."
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "sourceUrl": "https://newrelic.com/platform",
+  "usage": "Feature walkthrough: a vertical list of items, one open at a time. The open item shows its description and Learn More link, and its image or video fills a large panel to the left on desktop (inside the item on mobile). Items advance automatically until the visitor picks one.",
+  "reuseGuidance": "Use for 3-6 capabilities that each have their own image or video. For a horizontal tab bar with an info card and tag list use tabs-product; for plain expandable text use accordion."
+}

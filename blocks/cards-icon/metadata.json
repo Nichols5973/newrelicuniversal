@@ -17,6 +17,14 @@
   "options": [],
   "memberVariantIds": [],
   "sourceUrl": "https://newrelic.com/",
-  "usage": "Row of feature tiles, each with a small icon, a title and a short description, separated by vertical dividers.",
+  "usage": {
+    "description": "Row of feature tiles, each with a small icon, a title and a short description, separated by vertical dividers.",
+    "pagesUsing": [
+      "/",
+      "/platform"
+    ],
+    "reuseCount": 1,
+    "lastUsed": "2026-12-02"
+  },
   "reuseGuidance": "Use for 2-4 feature or benefit tiles without photos. For photo cards use cards or cards-resource."
 }
